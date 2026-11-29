@@ -47,6 +47,11 @@ export class Api {
   config() { return this.getJson('/api/config'); }
 
   async verifyInvite(code) {
+    // A code is sent in a request header, which can only carry plain ASCII. Anything else
+    // can never be a valid code, so say so instead of failing with a network-style error.
+    if (!/^[\x21-\x7e]+$/.test(code)) {
+      throw new ApiError('That invite code is not valid.', { status: 401, code: 'invalid_invite', retryable: false });
+    }
     let response;
     try {
       response = await fetch(this.url('/api/invite/verify'), {

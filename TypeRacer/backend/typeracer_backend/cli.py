@@ -41,16 +41,22 @@ def cmd_init_config(args: argparse.Namespace) -> int:
 
 
 def _print_invite_links(settings, port: int) -> None:
-    print(f"Invite codes are read from {settings.config_path}. Open the site on this computer with:")
+    from urllib.parse import quote
+    print(f"Invite codes are read from {settings.config_path}")
     for inv in settings.invites:
-        print(f"  http://localhost:{port}/?invite={inv.code}    [{inv.label}]")
+        # The code is percent-encoded so that symbols such as # & + % survive inside a link.
+        print(f"  code: {inv.code}    [{inv.label}]")
+        print(f"  link: http://localhost:{port}/?invite={quote(inv.code, safe='')}")
+        if len(inv.code) < 8:
+            print("        (short code: easy to share, also easier to guess)")
 
 
 def cmd_invite(args: argparse.Namespace) -> int:
     settings = load_settings(args.config)
     _print_invite_links(settings, settings.port)
     print("For friends, replace http://localhost:PORT with your public https address.")
-    print("The codes belong to this computer's config file: another computer has its own.")
+    print("These are the codes saved in that file right now. A running server picks up a saved")
+    print("change by itself; no restart is needed. Another computer has its own file and codes.")
     return 0
 
 
@@ -65,6 +71,7 @@ def cmd_serve(args: argparse.Namespace) -> int:
     # Shown on this console only (never written to a log), so the operator
     # does not have to look the invite code up in the config file.
     _print_invite_links(settings, port)
+    print("Edit and save that file to change a code; this server picks it up without a restart.")
     print("Press Ctrl+C to stop.", flush=True)
     # access_log is off so client IP addresses are not written anywhere.
     uvicorn.run(app, host=host, port=port, access_log=False, log_level="warning",

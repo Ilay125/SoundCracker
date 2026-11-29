@@ -15,7 +15,9 @@ EXAMPLE_CONFIG_PATH = ROOT / "config" / "server.example.toml"
 
 PLACEHOLDER_MARK = "REPLACE"
 EXAMPLE_INVITE_CODE = "CHANGE-ME-BEFORE-SHARING"
-MIN_INVITE_CODE_LENGTH = 8
+# Short codes are allowed because the operator may want something easy to say
+# out loud. Guessing is slowed by the pause in auth.py; a longer code is safer.
+MIN_INVITE_CODE_LENGTH = 4
 
 DEFAULT_CONSENT = {
     "operator": "REPLACE: who runs this study (for example: two students at ...)",
@@ -104,7 +106,11 @@ def load_settings(path: Optional[Path] = None) -> Settings:
             raise ConfigError(f"{path}: replace the example invite code before starting the server")
         if len(code) < MIN_INVITE_CODE_LENGTH:
             raise ConfigError(f"{path}: invite code for '{label}' must be at least "
-                              f"{MIN_INVITE_CODE_LENGTH} characters")
+                              f"{MIN_INVITE_CODE_LENGTH} characters (it has {len(code)})")
+        if not (code.isascii() and code.isprintable()) or " " in code:
+            # The browser sends the code in an HTTP header, which cannot carry these.
+            raise ConfigError(f"{path}: invite code for '{label}' may only use English letters, "
+                              "digits and symbols, with no spaces")
         s.invites.append(Invite(code=code, label=label))
     if not s.invites:
         raise ConfigError(f"{path}: add at least one [[invite]] entry; uploads require an invite code")

@@ -77,7 +77,7 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
     mimetypes.add_type("text/css", ".css")
     mimetypes.add_type("application/json", ".json")
 
-    auth = InviteAuth(settings.invites)
+    auth = InviteAuth(settings.invites, settings.config_path)
     limiter = FailureLimiter()
     nicknames = NicknameStore(storage.data_dir)
 

@@ -46,8 +46,8 @@ def _free_port() -> int:
 
 
 class LiveServer:
-    def __init__(self, data_dir: Path):
-        self.settings = Settings(data_dir=data_dir, invites=[Invite(code=INVITE, label="e2e")])
+    def __init__(self, data_dir: Path, invite: str = INVITE):
+        self.settings = Settings(data_dir=data_dir, invites=[Invite(code=invite, label="e2e")])
         self.settings.consent = {
             "operator": "E2E test operator", "contact": "e2e@example.invalid",
             "access_statement": "Only the test can access this.", "use_statement": "Testing only.",

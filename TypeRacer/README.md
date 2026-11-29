@@ -95,15 +95,24 @@ window until you press Ctrl+C.
 it again at any time. The invite code is the password for the site; it lives in
 `config\server.toml` under `[[invite]]`.
 
+**Changing the code.** Edit the `code = "..."` line in `config\server.toml` and save the file.
+A running server picks the change up by itself; no restart is needed. A code needs at least
+4 characters, English letters, digits or symbols, no spaces. A longer code is harder to guess.
+
 If the site says the invite code is not valid:
 
+- **Run `typeracer invite`.** It shows the code that is actually saved in the file, and the
+  link to use. If it still shows the old code, your edit was not saved, or it was made in a
+  different file (for example `server.example.toml`, which the server never reads).
+- **If `typeracer invite` prints "Configuration problem"**, the file has a mistake, and it
+  says which. Until that is fixed a running server keeps using the previous code.
 - **Each computer has its own code.** `config\server.toml` is not copied by git, so a second
-  computer where you ran `init-config` has a different code. Run `typeracer invite` on the
-  computer that runs the server.
-- The code is case-sensitive and includes any hyphens or underscores.
+  computer has a different one. Run `typeracer invite` on the computer that runs the server.
+- The code is case-sensitive.
+- If your code contains symbols such as `#`, `&`, `+` or `%`, do not paste it into a link by
+  hand: use the link `typeracer invite` prints, or type the code into the box on the site.
 - After ten wrong codes within 30 seconds the site says "Too many wrong invite codes" and
   refuses every code for 30 seconds. Wait, then use the right link.
-- After editing the code in the config, restart `serve`.
 
 Open `http://localhost:8000/?invite=<the code>` in Chrome or Edge. `localhost` counts as a
 secure page, so the microphone works without HTTPS on your own machine. Everyone else needs

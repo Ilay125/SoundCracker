@@ -1,0 +1,14 @@
+{
+  "exported_at_utc": "2026-11-29T15:26:51+00:00",
+  "server_version": "0.1.0",
+  "schema_version": 1,
+  "filter": {
+    "participant_id": null,
+    "session_id": null
+  },
+  "rounds": 1,
+  "participants": 1,
+  "sessions": 1,
+  "passage_bank_version": "170c6fff6664f19f",
+  "note": "Pooled export. Hardware fields are optional self-reports. est_sample_offset values are estimates; see schema/DATA_SCHEMA.md."
+}

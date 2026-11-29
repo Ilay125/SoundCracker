@@ -1,0 +1,32 @@
+{
+  "manifest_version": 1,
+  "schema_version": 1,
+  "server_version": "0.1.0",
+  "round_id": "2d01b705-8185-486f-9135-c4bdba1b9d2c",
+  "participant_id": "P-XLQE63ACWF",
+  "session_id": "49abb40a-882b-4102-8c17-c34ada369da0",
+  "status": "completed",
+  "passage_id": "t0001",
+  "received_at_utc": "2026-11-29T15:26:50+00:00",
+  "invite_label": "e2e",
+  "files": {
+    "audio.wav": {
+      "bytes": 464442,
+      "sha256": "df7e3ef95c29a31ec468bd829cb42f1846af4c5bb07280a62f10874f55924511"
+    },
+    "events.json": {
+      "bytes": 66560,
+      "sha256": "1a35871073c9c0439fc690946b8e486f33bddb4b385106877bd861488a6fd8af"
+    },
+    "metadata.json": {
+      "bytes": 7813,
+      "sha256": "a11f6df5cc17c9764fa10a7ca157e707107cc5f4051baae9c1db702b2706444e"
+    }
+  },
+  "audio": {
+    "sample_rate": 44100,
+    "num_frames": 116096,
+    "container_format_tag": 3,
+    "peak": 0.32719746232032776
+  }
+}

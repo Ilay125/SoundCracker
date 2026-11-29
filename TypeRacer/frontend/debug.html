@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Diagnostics - Keyboard Sound Typing Study</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/debug.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Diagnostics</div>
+    <a href="./">Back to the study</a>
+  </header>
+  <main class="diag">
+    <section class="card wide">
+      <h1>1. Can the frontend reach the API?</h1>
+      <table id="api-table"></table>
+      <button type="button" id="api-recheck">Check again</button>
+    </section>
+    <br>
+    <section class="card wide">
+      <h1>2. Data files and browser support</h1>
+      <table id="env-table"></table>
+    </section>
+    <br>
+    <section class="card wide">
+      <h1>3. Microphone test</h1>
+      <p>Records two seconds in this page to show what the browser reports. Nothing is uploaded
+        or kept, and the microphone is released afterwards.</p>
+      <button type="button" id="mic-test" class="primary">Run microphone test</button>
+      <pre id="mic-output">Not run yet.</pre>
+    </section>
+    <br>
+    <section class="card wide">
+      <h1>4. Key event viewer</h1>
+      <p>Shows the raw keyboard events the browser delivers while the viewer is on. Nothing is
+        stored or sent.</p>
+      <button type="button" id="keys-toggle">Start viewer</button>
+      <pre id="keys-output">Viewer is off.</pre>
+    </section>
+  </main>
+</body>
+</html>

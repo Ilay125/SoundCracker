@@ -1,0 +1,72 @@
+POOLED DATASET COVERAGE
+=======================
+rounds: 1   participants: 1   audio: 0.04 min
+Produced characters (clean presses):
+      a      1       b      0       c      1       d      2       e      4
+      f      0       g      0       h      0       i      4       j      0
+      k      0 (+1 flagged)       l      2       m      0       n      3       o      1
+      p      0       q      0       r      0       s      3       t      2
+      u      1       v      0       w      2       x      1       y      0
+      z      0       A      0       B      0       C      0       D      0
+      E      0       F      0       G      0       H      0       I      1
+      J      0       K      0       L      0       M      0       N      0
+      O      0       P      0       Q      1       R      0       S      0
+      T      0       U      0       V      0       W      0       X      0
+      Y      1       Z      0       0      0       1      0       2      0
+      3      0       4      1       5      1       6      0       7      0 (+1 flagged)
+      8      0       9      0   Space      7       '      0       ,      1
+      .      0       ?      1       !      1       :      1       "      2
+      (      1       )      1       ;      1       -      1
+Physical keys (clean presses):
+     Backspace      1          Comma      1         Digit0      1         Digit1      1
+        Digit2      0         Digit3      0         Digit4      1         Digit5      1
+        Digit6      0         Digit7      0 (+1 flagged)         Digit8      0         Digit9      1
+          KeyA      1           KeyB      0           KeyC      1           KeyD      2
+          KeyE      4           KeyF      0           KeyG      0           KeyH      0
+          KeyI      5           KeyJ      0           KeyK      0 (+1 flagged)           KeyL      2
+          KeyM      0           KeyN      3           KeyO      1           KeyP      0
+          KeyQ      1           KeyR      0           KeyS      3           KeyT      2
+          KeyU      1           KeyV      0           KeyW      2           KeyX      1
+          KeyY      1           KeyZ      0          Minus      1         Period      0
+         Quote      2      Semicolon      2      ShiftLeft     10     ShiftRight      0
+         Slash      1          Space      7
+Characters with no clean press: b f g h j k m p q r v y z A B C D E F G H J K L M N O P R S T U V W X Z 0 1 2 3 6 7 8 9 ' .
+Physical keys with no clean press: Digit2 Digit3 Digit6 Digit7 Digit8 KeyB KeyF KeyG KeyH KeyJ KeyK KeyM KeyP KeyR KeyV KeyZ Period ShiftRight
+
+By reported hardware (summary):
+  Keychron / K series / K2  [kb.keychron.k.k2]: 1 rounds, 1 participant(s), 46 characters and 18 keys not yet covered
+
+Keychron / K series / K2  [kb.keychron.k.k2]
+--------------------------------------------
+rounds: 1   participants: 1   audio: 0.04 min
+Produced characters (clean presses):
+      a      1       b      0       c      1       d      2       e      4
+      f      0       g      0       h      0       i      4       j      0
+      k      0 (+1 flagged)       l      2       m      0       n      3       o      1
+      p      0       q      0       r      0       s      3       t      2
+      u      1       v      0       w      2       x      1       y      0
+      z      0       A      0       B      0       C      0       D      0
+      E      0       F      0       G      0       H      0       I      1
+      J      0       K      0       L      0       M      0       N      0
+      O      0       P      0       Q      1       R      0       S      0
+      T      0       U      0       V      0       W      0       X      0
+      Y      1       Z      0       0      0       1      0       2      0
+      3      0       4      1       5      1       6      0       7      0 (+1 flagged)
+      8      0       9      0   Space      7       '      0       ,      1
+      .      0       ?      1       !      1       :      1       "      2
+      (      1       )      1       ;      1       -      1
+Physical keys (clean presses):
+     Backspace      1          Comma      1         Digit0      1         Digit1      1
+        Digit2      0         Digit3      0         Digit4      1         Digit5      1
+        Digit6      0         Digit7      0 (+1 flagged)         Digit8      0         Digit9      1
+          KeyA      1           KeyB      0           KeyC      1           KeyD      2
+          KeyE      4           KeyF      0           KeyG      0           KeyH      0
+          KeyI      5           KeyJ      0           KeyK      0 (+1 flagged)           KeyL      2
+          KeyM      0           KeyN      3           KeyO      1           KeyP      0
+          KeyQ      1           KeyR      0           KeyS      3           KeyT      2
+          KeyU      1           KeyV      0           KeyW      2           KeyX      1
+          KeyY      1           KeyZ      0          Minus      1         Period      0
+         Quote      2      Semicolon      2      ShiftLeft     10     ShiftRight      0
+         Slash      1          Space      7
+Characters with no clean press: b f g h j k m p q r v y z A B C D E F G H J K L M N O P R S T U V W X Z 0 1 2 3 6 7 8 9 ' .
+Physical keys with no clean press: Digit2 Digit3 Digit6 Digit7 Digit8 KeyB KeyF KeyG KeyH KeyJ KeyK KeyM KeyP KeyR KeyV KeyZ Period ShiftRight

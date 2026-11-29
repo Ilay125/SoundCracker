@@ -1,0 +1,526 @@
+{
+  "schema_version": 1,
+  "bank_version": "2026-11-29",
+  "how_to_edit": "Add entries freely. Never change or reuse an existing id: stored rounds refer to these ids. A child id must start with its parent id plus a dot. Ids use lowercase letters, digits, dots and hyphens. 'other' and 'unknown' are reserved; the form adds those two choices at every level by itself.",
+  "special_options": {
+    "other": "Other (not in this list)",
+    "unknown": "I don't know"
+  },
+  "external": {
+    "level_labels": ["Brand", "Product line or model", "Exact variant (if you know it)"],
+    "items": [
+      {"id": "kb.logitech", "label": "Logitech", "children": [
+        {"id": "kb.logitech.mx-keys", "label": "MX Keys", "children": [
+          {"id": "kb.logitech.mx-keys.mx-keys", "label": "MX Keys"},
+          {"id": "kb.logitech.mx-keys.mx-keys-s", "label": "MX Keys S"},
+          {"id": "kb.logitech.mx-keys.mx-keys-mini", "label": "MX Keys Mini"},
+          {"id": "kb.logitech.mx-keys.mx-keys-for-mac", "label": "MX Keys for Mac"}]},
+        {"id": "kb.logitech.mx-mechanical", "label": "MX Mechanical", "children": [
+          {"id": "kb.logitech.mx-mechanical.full", "label": "MX Mechanical"},
+          {"id": "kb.logitech.mx-mechanical.mini", "label": "MX Mechanical Mini"}]},
+        {"id": "kb.logitech.k120", "label": "K120"},
+        {"id": "kb.logitech.k270", "label": "K270 / MK270"},
+        {"id": "kb.logitech.k380", "label": "K380", "children": [
+          {"id": "kb.logitech.k380.k380", "label": "K380"},
+          {"id": "kb.logitech.k380.k380s", "label": "Pebble Keys 2 K380s"}]},
+        {"id": "kb.logitech.k400-plus", "label": "K400 Plus"},
+        {"id": "kb.logitech.k780", "label": "K780"},
+        {"id": "kb.logitech.k860", "label": "Ergo K860"},
+        {"id": "kb.logitech.signature-k650", "label": "Signature K650"},
+        {"id": "kb.logitech.wave-keys", "label": "Wave Keys"},
+        {"id": "kb.logitech.pop-keys", "label": "POP Keys"},
+        {"id": "kb.logitech.g213", "label": "G213 Prodigy"},
+        {"id": "kb.logitech.g413", "label": "G413", "children": [
+          {"id": "kb.logitech.g413.g413", "label": "G413"},
+          {"id": "kb.logitech.g413.se", "label": "G413 SE"},
+          {"id": "kb.logitech.g413.tkl-se", "label": "G413 TKL SE"}]},
+        {"id": "kb.logitech.g513", "label": "G513"},
+        {"id": "kb.logitech.g915", "label": "G915", "children": [
+          {"id": "kb.logitech.g915.full", "label": "G915"},
+          {"id": "kb.logitech.g915.tkl", "label": "G915 TKL"},
+          {"id": "kb.logitech.g915.x", "label": "G915 X"}]},
+        {"id": "kb.logitech.g-pro", "label": "G Pro", "children": [
+          {"id": "kb.logitech.g-pro.pro", "label": "G Pro"},
+          {"id": "kb.logitech.g-pro.pro-x", "label": "G Pro X"},
+          {"id": "kb.logitech.g-pro.pro-x-tkl", "label": "G Pro X TKL"},
+          {"id": "kb.logitech.g-pro.pro-x-60", "label": "G Pro X 60"}]}]},
+      {"id": "kb.razer", "label": "Razer", "children": [
+        {"id": "kb.razer.blackwidow", "label": "BlackWidow", "children": [
+          {"id": "kb.razer.blackwidow.v3", "label": "BlackWidow V3"},
+          {"id": "kb.razer.blackwidow.v3-tkl", "label": "BlackWidow V3 Tenkeyless"},
+          {"id": "kb.razer.blackwidow.v3-pro", "label": "BlackWidow V3 Pro"},
+          {"id": "kb.razer.blackwidow.v4", "label": "BlackWidow V4"},
+          {"id": "kb.razer.blackwidow.v4-pro", "label": "BlackWidow V4 Pro"},
+          {"id": "kb.razer.blackwidow.v4-75", "label": "BlackWidow V4 75%"}]},
+        {"id": "kb.razer.huntsman", "label": "Huntsman", "children": [
+          {"id": "kb.razer.huntsman.huntsman", "label": "Huntsman"},
+          {"id": "kb.razer.huntsman.elite", "label": "Huntsman Elite"},
+          {"id": "kb.razer.huntsman.mini", "label": "Huntsman Mini"},
+          {"id": "kb.razer.huntsman.v2", "label": "Huntsman V2"},
+          {"id": "kb.razer.huntsman.v2-tkl", "label": "Huntsman V2 Tenkeyless"},
+          {"id": "kb.razer.huntsman.v3-pro", "label": "Huntsman V3 Pro"}]},
+        {"id": "kb.razer.ornata", "label": "Ornata", "children": [
+          {"id": "kb.razer.ornata.v2", "label": "Ornata V2"},
+          {"id": "kb.razer.ornata.v3", "label": "Ornata V3"},
+          {"id": "kb.razer.ornata.v3-x", "label": "Ornata V3 X"}]},
+        {"id": "kb.razer.cynosa", "label": "Cynosa", "children": [
+          {"id": "kb.razer.cynosa.v2", "label": "Cynosa V2"},
+          {"id": "kb.razer.cynosa.lite", "label": "Cynosa Lite"}]},
+        {"id": "kb.razer.deathstalker", "label": "DeathStalker", "children": [
+          {"id": "kb.razer.deathstalker.v2", "label": "DeathStalker V2"},
+          {"id": "kb.razer.deathstalker.v2-pro", "label": "DeathStalker V2 Pro"}]},
+        {"id": "kb.razer.pro-type", "label": "Pro Type"}]},
+      {"id": "kb.keychron", "label": "Keychron", "children": [
+        {"id": "kb.keychron.k", "label": "K series", "children": [
+          {"id": "kb.keychron.k.k2", "label": "K2"},
+          {"id": "kb.keychron.k.k3", "label": "K3"},
+          {"id": "kb.keychron.k.k4", "label": "K4"},
+          {"id": "kb.keychron.k.k6", "label": "K6"},
+          {"id": "kb.keychron.k.k8", "label": "K8"},
+          {"id": "kb.keychron.k.k10", "label": "K10"}]},
+        {"id": "kb.keychron.k-pro", "label": "K Pro series", "children": [
+          {"id": "kb.keychron.k-pro.k2-pro", "label": "K2 Pro"},
+          {"id": "kb.keychron.k-pro.k8-pro", "label": "K8 Pro"}]},
+        {"id": "kb.keychron.q", "label": "Q series", "children": [
+          {"id": "kb.keychron.q.q1", "label": "Q1"},
+          {"id": "kb.keychron.q.q2", "label": "Q2"},
+          {"id": "kb.keychron.q.q3", "label": "Q3"},
+          {"id": "kb.keychron.q.q5", "label": "Q5"},
+          {"id": "kb.keychron.q.q6", "label": "Q6"}]},
+        {"id": "kb.keychron.v", "label": "V series", "children": [
+          {"id": "kb.keychron.v.v1", "label": "V1"},
+          {"id": "kb.keychron.v.v2", "label": "V2"},
+          {"id": "kb.keychron.v.v3", "label": "V3"},
+          {"id": "kb.keychron.v.v6", "label": "V6"}]},
+        {"id": "kb.keychron.c", "label": "C series", "children": [
+          {"id": "kb.keychron.c.c1", "label": "C1"},
+          {"id": "kb.keychron.c.c2", "label": "C2"},
+          {"id": "kb.keychron.c.c3-pro", "label": "C3 Pro"}]}]},
+      {"id": "kb.corsair", "label": "Corsair", "children": [
+        {"id": "kb.corsair.k55", "label": "K55", "children": [
+          {"id": "kb.corsair.k55.rgb-pro", "label": "K55 RGB Pro"},
+          {"id": "kb.corsair.k55.core", "label": "K55 Core"}]},
+        {"id": "kb.corsair.k60", "label": "K60", "children": [
+          {"id": "kb.corsair.k60.rgb-pro", "label": "K60 RGB Pro"},
+          {"id": "kb.corsair.k60.pro-tkl", "label": "K60 Pro TKL"}]},
+        {"id": "kb.corsair.k65", "label": "K65", "children": [
+          {"id": "kb.corsair.k65.rgb-mini", "label": "K65 RGB Mini"},
+          {"id": "kb.corsair.k65.plus-wireless", "label": "K65 Plus Wireless"}]},
+        {"id": "kb.corsair.k68", "label": "K68"},
+        {"id": "kb.corsair.k70", "label": "K70", "children": [
+          {"id": "kb.corsair.k70.rgb-mk2", "label": "K70 RGB MK.2"},
+          {"id": "kb.corsair.k70.rgb-pro", "label": "K70 RGB Pro"},
+          {"id": "kb.corsair.k70.rgb-tkl", "label": "K70 RGB TKL"},
+          {"id": "kb.corsair.k70.core", "label": "K70 Core"},
+          {"id": "kb.corsair.k70.max", "label": "K70 Max"}]},
+        {"id": "kb.corsair.k95", "label": "K95 RGB Platinum"},
+        {"id": "kb.corsair.k100", "label": "K100 RGB"}]},
+      {"id": "kb.steelseries", "label": "SteelSeries", "children": [
+        {"id": "kb.steelseries.apex-3", "label": "Apex 3", "children": [
+          {"id": "kb.steelseries.apex-3.full", "label": "Apex 3"},
+          {"id": "kb.steelseries.apex-3.tkl", "label": "Apex 3 TKL"}]},
+        {"id": "kb.steelseries.apex-5", "label": "Apex 5"},
+        {"id": "kb.steelseries.apex-7", "label": "Apex 7", "children": [
+          {"id": "kb.steelseries.apex-7.full", "label": "Apex 7"},
+          {"id": "kb.steelseries.apex-7.tkl", "label": "Apex 7 TKL"}]},
+        {"id": "kb.steelseries.apex-9", "label": "Apex 9", "children": [
+          {"id": "kb.steelseries.apex-9.tkl", "label": "Apex 9 TKL"},
+          {"id": "kb.steelseries.apex-9.mini", "label": "Apex 9 Mini"}]},
+        {"id": "kb.steelseries.apex-pro", "label": "Apex Pro", "children": [
+          {"id": "kb.steelseries.apex-pro.full", "label": "Apex Pro"},
+          {"id": "kb.steelseries.apex-pro.tkl", "label": "Apex Pro TKL"},
+          {"id": "kb.steelseries.apex-pro.mini", "label": "Apex Pro Mini"}]}]},
+      {"id": "kb.hyperx", "label": "HyperX", "children": [
+        {"id": "kb.hyperx.alloy-origins", "label": "Alloy Origins", "children": [
+          {"id": "kb.hyperx.alloy-origins.full", "label": "Alloy Origins"},
+          {"id": "kb.hyperx.alloy-origins.core", "label": "Alloy Origins Core"},
+          {"id": "kb.hyperx.alloy-origins.60", "label": "Alloy Origins 60"},
+          {"id": "kb.hyperx.alloy-origins.65", "label": "Alloy Origins 65"}]},
+        {"id": "kb.hyperx.alloy-core", "label": "Alloy Core RGB"},
+        {"id": "kb.hyperx.alloy-fps", "label": "Alloy FPS", "children": [
+          {"id": "kb.hyperx.alloy-fps.pro", "label": "Alloy FPS Pro"},
+          {"id": "kb.hyperx.alloy-fps.rgb", "label": "Alloy FPS RGB"}]},
+        {"id": "kb.hyperx.alloy-elite-2", "label": "Alloy Elite 2"},
+        {"id": "kb.hyperx.alloy-rise", "label": "Alloy Rise", "children": [
+          {"id": "kb.hyperx.alloy-rise.full", "label": "Alloy Rise"},
+          {"id": "kb.hyperx.alloy-rise.75", "label": "Alloy Rise 75"}]}]},
+      {"id": "kb.microsoft", "label": "Microsoft", "children": [
+        {"id": "kb.microsoft.surface-keyboard", "label": "Surface Keyboard"},
+        {"id": "kb.microsoft.sculpt-ergonomic", "label": "Sculpt Ergonomic Keyboard"},
+        {"id": "kb.microsoft.ergonomic", "label": "Microsoft Ergonomic Keyboard"},
+        {"id": "kb.microsoft.natural-4000", "label": "Natural Ergonomic Keyboard 4000"},
+        {"id": "kb.microsoft.wired-600", "label": "Wired Keyboard 600"},
+        {"id": "kb.microsoft.bluetooth", "label": "Microsoft Bluetooth Keyboard"},
+        {"id": "kb.microsoft.designer-compact", "label": "Designer Compact Keyboard"},
+        {"id": "kb.microsoft.all-in-one-media", "label": "All-in-One Media Keyboard"}]},
+      {"id": "kb.apple", "label": "Apple", "children": [
+        {"id": "kb.apple.magic-keyboard", "label": "Magic Keyboard", "children": [
+          {"id": "kb.apple.magic-keyboard.compact", "label": "Magic Keyboard"},
+          {"id": "kb.apple.magic-keyboard.touch-id", "label": "Magic Keyboard with Touch ID"},
+          {"id": "kb.apple.magic-keyboard.numeric", "label": "Magic Keyboard with Numeric Keypad"},
+          {"id": "kb.apple.magic-keyboard.touch-id-numeric", "label": "Magic Keyboard with Touch ID and Numeric Keypad"}]},
+        {"id": "kb.apple.wireless-keyboard", "label": "Apple Wireless Keyboard (older, AA batteries)"},
+        {"id": "kb.apple.wired-keyboard", "label": "Apple Keyboard (wired, aluminium)"}]},
+      {"id": "kb.dell", "label": "Dell", "children": [
+        {"id": "kb.dell.kb216", "label": "KB216 Wired Keyboard"},
+        {"id": "kb.dell.kb500", "label": "KB500 Wireless Keyboard"},
+        {"id": "kb.dell.kb700", "label": "KB700 Multi-Device Keyboard"}]},
+      {"id": "kb.hp", "label": "HP", "children": [
+        {"id": "kb.hp.125", "label": "HP 125 Wired Keyboard"},
+        {"id": "kb.hp.230", "label": "HP 230 Wireless Keyboard"},
+        {"id": "kb.hp.350", "label": "HP 350 Compact Multi-Device Keyboard"},
+        {"id": "kb.hp.450", "label": "HP 450 Programmable Wireless Keyboard"}]},
+      {"id": "kb.lenovo", "label": "Lenovo", "children": [
+        {"id": "kb.lenovo.trackpoint-ii", "label": "ThinkPad TrackPoint Keyboard II"},
+        {"id": "kb.lenovo.professional-wireless", "label": "Lenovo Professional Wireless Keyboard"},
+        {"id": "kb.lenovo.legion-k500", "label": "Legion K500 RGB"}]},
+      {"id": "kb.asus", "label": "ASUS", "children": [
+        {"id": "kb.asus.rog-strix-scope", "label": "ROG Strix Scope", "children": [
+          {"id": "kb.asus.rog-strix-scope.scope", "label": "ROG Strix Scope"},
+          {"id": "kb.asus.rog-strix-scope.tkl", "label": "ROG Strix Scope TKL"},
+          {"id": "kb.asus.rog-strix-scope.rx", "label": "ROG Strix Scope RX"},
+          {"id": "kb.asus.rog-strix-scope.ii", "label": "ROG Strix Scope II"}]},
+        {"id": "kb.asus.rog-azoth", "label": "ROG Azoth"},
+        {"id": "kb.asus.rog-falchion", "label": "ROG Falchion"},
+        {"id": "kb.asus.tuf-gaming-k1", "label": "TUF Gaming K1"},
+        {"id": "kb.asus.tuf-gaming-k3", "label": "TUF Gaming K3"}]},
+      {"id": "kb.ducky", "label": "Ducky", "children": [
+        {"id": "kb.ducky.one-2", "label": "One 2", "children": [
+          {"id": "kb.ducky.one-2.full", "label": "One 2"},
+          {"id": "kb.ducky.one-2.tkl", "label": "One 2 TKL"},
+          {"id": "kb.ducky.one-2.sf", "label": "One 2 SF"},
+          {"id": "kb.ducky.one-2.mini", "label": "One 2 Mini"}]},
+        {"id": "kb.ducky.one-3", "label": "One 3", "children": [
+          {"id": "kb.ducky.one-3.full", "label": "One 3"},
+          {"id": "kb.ducky.one-3.tkl", "label": "One 3 TKL"},
+          {"id": "kb.ducky.one-3.sf", "label": "One 3 SF"},
+          {"id": "kb.ducky.one-3.mini", "label": "One 3 Mini"}]}]},
+      {"id": "kb.royal-kludge", "label": "Royal Kludge (RK)", "children": [
+        {"id": "kb.royal-kludge.rk61", "label": "RK61"},
+        {"id": "kb.royal-kludge.rk68", "label": "RK68"},
+        {"id": "kb.royal-kludge.rk71", "label": "RK71"},
+        {"id": "kb.royal-kludge.rk84", "label": "RK84"}]},
+      {"id": "kb.redragon", "label": "Redragon", "children": [
+        {"id": "kb.redragon.k552", "label": "K552 Kumara"},
+        {"id": "kb.redragon.k530", "label": "K530 Draconic"},
+        {"id": "kb.redragon.k617", "label": "K617 Fizz"},
+        {"id": "kb.redragon.k630", "label": "K630 Dragonborn"}]},
+      {"id": "kb.glorious", "label": "Glorious", "children": [
+        {"id": "kb.glorious.gmmk", "label": "GMMK", "children": [
+          {"id": "kb.glorious.gmmk.gmmk", "label": "GMMK"},
+          {"id": "kb.glorious.gmmk.gmmk-2", "label": "GMMK 2"},
+          {"id": "kb.glorious.gmmk.pro", "label": "GMMK Pro"}]}]},
+      {"id": "kb.cherry", "label": "Cherry", "children": [
+        {"id": "kb.cherry.stream", "label": "Stream Keyboard"},
+        {"id": "kb.cherry.kc-1000", "label": "KC 1000"},
+        {"id": "kb.cherry.mx-board-3-0-s", "label": "MX Board 3.0 S"}]},
+      {"id": "kb.nuphy", "label": "NuPhy", "children": [
+        {"id": "kb.nuphy.air60", "label": "Air60"},
+        {"id": "kb.nuphy.air75", "label": "Air75"},
+        {"id": "kb.nuphy.air96", "label": "Air96"},
+        {"id": "kb.nuphy.halo65", "label": "Halo65"},
+        {"id": "kb.nuphy.halo75", "label": "Halo75"}]},
+      {"id": "kb.wooting", "label": "Wooting", "children": [
+        {"id": "kb.wooting.60he", "label": "60HE"},
+        {"id": "kb.wooting.80he", "label": "80HE"},
+        {"id": "kb.wooting.two-he", "label": "Two HE"}]},
+      {"id": "kb.akko", "label": "Akko", "children": [
+        {"id": "kb.akko.3068b", "label": "3068B"},
+        {"id": "kb.akko.3098b", "label": "3098B"},
+        {"id": "kb.akko.5075b", "label": "5075B"}]},
+      {"id": "kb.anne-pro", "label": "Anne Pro", "children": [
+        {"id": "kb.anne-pro.anne-pro-2", "label": "Anne Pro 2"}]}
+    ]
+  },
+  "builtin": {
+    "level_labels": ["Laptop manufacturer", "Laptop family", "Exact model (if you know it)"],
+    "items": [
+      {"id": "laptop.asus", "label": "ASUS", "children": [
+        {"id": "laptop.asus.zenbook", "label": "Zenbook", "children": [
+          {"id": "laptop.asus.zenbook.13", "label": "Zenbook 13"},
+          {"id": "laptop.asus.zenbook.14", "label": "Zenbook 14"},
+          {"id": "laptop.asus.zenbook.14-oled", "label": "Zenbook 14 OLED"},
+          {"id": "laptop.asus.zenbook.15", "label": "Zenbook 15"},
+          {"id": "laptop.asus.zenbook.s-13-oled", "label": "Zenbook S 13 OLED"},
+          {"id": "laptop.asus.zenbook.pro", "label": "Zenbook Pro"},
+          {"id": "laptop.asus.zenbook.duo", "label": "Zenbook Duo"}]},
+        {"id": "laptop.asus.vivobook", "label": "Vivobook", "children": [
+          {"id": "laptop.asus.vivobook.14", "label": "Vivobook 14"},
+          {"id": "laptop.asus.vivobook.15", "label": "Vivobook 15"},
+          {"id": "laptop.asus.vivobook.16", "label": "Vivobook 16"},
+          {"id": "laptop.asus.vivobook.s-14", "label": "Vivobook S 14"},
+          {"id": "laptop.asus.vivobook.s-15", "label": "Vivobook S 15"},
+          {"id": "laptop.asus.vivobook.pro-15", "label": "Vivobook Pro 15"},
+          {"id": "laptop.asus.vivobook.go", "label": "Vivobook Go"}]},
+        {"id": "laptop.asus.rog", "label": "ROG", "children": [
+          {"id": "laptop.asus.rog.zephyrus-g14", "label": "ROG Zephyrus G14"},
+          {"id": "laptop.asus.rog.zephyrus-g15", "label": "ROG Zephyrus G15"},
+          {"id": "laptop.asus.rog.zephyrus-g16", "label": "ROG Zephyrus G16"},
+          {"id": "laptop.asus.rog.zephyrus-m16", "label": "ROG Zephyrus M16"},
+          {"id": "laptop.asus.rog.strix-g15", "label": "ROG Strix G15"},
+          {"id": "laptop.asus.rog.strix-g16", "label": "ROG Strix G16"},
+          {"id": "laptop.asus.rog.strix-scar", "label": "ROG Strix Scar"},
+          {"id": "laptop.asus.rog.flow-x13", "label": "ROG Flow X13"},
+          {"id": "laptop.asus.rog.flow-z13", "label": "ROG Flow Z13"}]},
+        {"id": "laptop.asus.tuf", "label": "TUF Gaming", "children": [
+          {"id": "laptop.asus.tuf.a15", "label": "TUF Gaming A15"},
+          {"id": "laptop.asus.tuf.a16", "label": "TUF Gaming A16"},
+          {"id": "laptop.asus.tuf.f15", "label": "TUF Gaming F15"},
+          {"id": "laptop.asus.tuf.dash-f15", "label": "TUF Dash F15"}]},
+        {"id": "laptop.asus.expertbook", "label": "ExpertBook", "children": [
+          {"id": "laptop.asus.expertbook.b1", "label": "ExpertBook B1"},
+          {"id": "laptop.asus.expertbook.b5", "label": "ExpertBook B5"},
+          {"id": "laptop.asus.expertbook.b9", "label": "ExpertBook B9"}]},
+        {"id": "laptop.asus.proart", "label": "ProArt Studiobook"},
+        {"id": "laptop.asus.chromebook", "label": "Chromebook"}]},
+      {"id": "laptop.lenovo", "label": "Lenovo", "children": [
+        {"id": "laptop.lenovo.thinkpad", "label": "ThinkPad", "children": [
+          {"id": "laptop.lenovo.thinkpad.x1-carbon", "label": "ThinkPad X1 Carbon"},
+          {"id": "laptop.lenovo.thinkpad.x1-yoga", "label": "ThinkPad X1 Yoga"},
+          {"id": "laptop.lenovo.thinkpad.x1-nano", "label": "ThinkPad X1 Nano"},
+          {"id": "laptop.lenovo.thinkpad.x13", "label": "ThinkPad X13"},
+          {"id": "laptop.lenovo.thinkpad.t14", "label": "ThinkPad T14"},
+          {"id": "laptop.lenovo.thinkpad.t14s", "label": "ThinkPad T14s"},
+          {"id": "laptop.lenovo.thinkpad.t16", "label": "ThinkPad T16"},
+          {"id": "laptop.lenovo.thinkpad.t480", "label": "ThinkPad T480"},
+          {"id": "laptop.lenovo.thinkpad.t490", "label": "ThinkPad T490"},
+          {"id": "laptop.lenovo.thinkpad.e14", "label": "ThinkPad E14"},
+          {"id": "laptop.lenovo.thinkpad.e15", "label": "ThinkPad E15"},
+          {"id": "laptop.lenovo.thinkpad.l14", "label": "ThinkPad L14"},
+          {"id": "laptop.lenovo.thinkpad.p1", "label": "ThinkPad P1"}]},
+        {"id": "laptop.lenovo.ideapad", "label": "IdeaPad", "children": [
+          {"id": "laptop.lenovo.ideapad.3", "label": "IdeaPad 3"},
+          {"id": "laptop.lenovo.ideapad.5", "label": "IdeaPad 5"},
+          {"id": "laptop.lenovo.ideapad.5-pro", "label": "IdeaPad 5 Pro"},
+          {"id": "laptop.lenovo.ideapad.slim-3", "label": "IdeaPad Slim 3"},
+          {"id": "laptop.lenovo.ideapad.slim-5", "label": "IdeaPad Slim 5"},
+          {"id": "laptop.lenovo.ideapad.flex-5", "label": "IdeaPad Flex 5"},
+          {"id": "laptop.lenovo.ideapad.gaming-3", "label": "IdeaPad Gaming 3"}]},
+        {"id": "laptop.lenovo.yoga", "label": "Yoga", "children": [
+          {"id": "laptop.lenovo.yoga.7", "label": "Yoga 7"},
+          {"id": "laptop.lenovo.yoga.9i", "label": "Yoga 9i"},
+          {"id": "laptop.lenovo.yoga.slim-7", "label": "Yoga Slim 7"},
+          {"id": "laptop.lenovo.yoga.slim-7-pro", "label": "Yoga Slim 7 Pro"},
+          {"id": "laptop.lenovo.yoga.c940", "label": "Yoga C940"}]},
+        {"id": "laptop.lenovo.legion", "label": "Legion", "children": [
+          {"id": "laptop.lenovo.legion.5", "label": "Legion 5"},
+          {"id": "laptop.lenovo.legion.5-pro", "label": "Legion 5 Pro"},
+          {"id": "laptop.lenovo.legion.7", "label": "Legion 7"},
+          {"id": "laptop.lenovo.legion.slim-5", "label": "Legion Slim 5"},
+          {"id": "laptop.lenovo.legion.slim-7", "label": "Legion Slim 7"},
+          {"id": "laptop.lenovo.legion.y540", "label": "Legion Y540"}]},
+        {"id": "laptop.lenovo.thinkbook", "label": "ThinkBook", "children": [
+          {"id": "laptop.lenovo.thinkbook.14", "label": "ThinkBook 14"},
+          {"id": "laptop.lenovo.thinkbook.15", "label": "ThinkBook 15"},
+          {"id": "laptop.lenovo.thinkbook.16", "label": "ThinkBook 16"}]},
+        {"id": "laptop.lenovo.loq", "label": "LOQ", "children": [
+          {"id": "laptop.lenovo.loq.15", "label": "LOQ 15"},
+          {"id": "laptop.lenovo.loq.16", "label": "LOQ 16"}]}]},
+      {"id": "laptop.dell", "label": "Dell", "children": [
+        {"id": "laptop.dell.xps", "label": "XPS", "children": [
+          {"id": "laptop.dell.xps.13", "label": "XPS 13"},
+          {"id": "laptop.dell.xps.13-plus", "label": "XPS 13 Plus"},
+          {"id": "laptop.dell.xps.14", "label": "XPS 14"},
+          {"id": "laptop.dell.xps.15", "label": "XPS 15"},
+          {"id": "laptop.dell.xps.16", "label": "XPS 16"},
+          {"id": "laptop.dell.xps.17", "label": "XPS 17"}]},
+        {"id": "laptop.dell.inspiron", "label": "Inspiron", "children": [
+          {"id": "laptop.dell.inspiron.13", "label": "Inspiron 13"},
+          {"id": "laptop.dell.inspiron.14", "label": "Inspiron 14"},
+          {"id": "laptop.dell.inspiron.14-2-in-1", "label": "Inspiron 14 2-in-1"},
+          {"id": "laptop.dell.inspiron.15", "label": "Inspiron 15"},
+          {"id": "laptop.dell.inspiron.16", "label": "Inspiron 16"}]},
+        {"id": "laptop.dell.latitude", "label": "Latitude", "children": [
+          {"id": "laptop.dell.latitude.3000", "label": "Latitude 3000 series"},
+          {"id": "laptop.dell.latitude.5000", "label": "Latitude 5000 series"},
+          {"id": "laptop.dell.latitude.7000", "label": "Latitude 7000 series"},
+          {"id": "laptop.dell.latitude.9000", "label": "Latitude 9000 series"}]},
+        {"id": "laptop.dell.alienware", "label": "Alienware", "children": [
+          {"id": "laptop.dell.alienware.m15", "label": "Alienware m15"},
+          {"id": "laptop.dell.alienware.m16", "label": "Alienware m16"},
+          {"id": "laptop.dell.alienware.m17", "label": "Alienware m17"},
+          {"id": "laptop.dell.alienware.m18", "label": "Alienware m18"},
+          {"id": "laptop.dell.alienware.x14", "label": "Alienware x14"},
+          {"id": "laptop.dell.alienware.x15", "label": "Alienware x15"},
+          {"id": "laptop.dell.alienware.x16", "label": "Alienware x16"}]},
+        {"id": "laptop.dell.g-series", "label": "G series", "children": [
+          {"id": "laptop.dell.g-series.g15", "label": "Dell G15"},
+          {"id": "laptop.dell.g-series.g16", "label": "Dell G16"}]},
+        {"id": "laptop.dell.vostro", "label": "Vostro"},
+        {"id": "laptop.dell.precision", "label": "Precision"}]},
+      {"id": "laptop.hp", "label": "HP", "children": [
+        {"id": "laptop.hp.pavilion", "label": "Pavilion", "children": [
+          {"id": "laptop.hp.pavilion.14", "label": "Pavilion 14"},
+          {"id": "laptop.hp.pavilion.15", "label": "Pavilion 15"},
+          {"id": "laptop.hp.pavilion.x360", "label": "Pavilion x360"},
+          {"id": "laptop.hp.pavilion.aero-13", "label": "Pavilion Aero 13"},
+          {"id": "laptop.hp.pavilion.gaming-15", "label": "Pavilion Gaming 15"}]},
+        {"id": "laptop.hp.envy", "label": "Envy", "children": [
+          {"id": "laptop.hp.envy.13", "label": "Envy 13"},
+          {"id": "laptop.hp.envy.x360-13", "label": "Envy x360 13"},
+          {"id": "laptop.hp.envy.x360-15", "label": "Envy x360 15"},
+          {"id": "laptop.hp.envy.16", "label": "Envy 16"},
+          {"id": "laptop.hp.envy.17", "label": "Envy 17"}]},
+        {"id": "laptop.hp.spectre", "label": "Spectre", "children": [
+          {"id": "laptop.hp.spectre.x360-13", "label": "Spectre x360 13"},
+          {"id": "laptop.hp.spectre.x360-14", "label": "Spectre x360 14"},
+          {"id": "laptop.hp.spectre.x360-16", "label": "Spectre x360 16"}]},
+        {"id": "laptop.hp.elitebook", "label": "EliteBook", "children": [
+          {"id": "laptop.hp.elitebook.840", "label": "EliteBook 840"},
+          {"id": "laptop.hp.elitebook.850", "label": "EliteBook 850"},
+          {"id": "laptop.hp.elitebook.1040", "label": "EliteBook 1040"},
+          {"id": "laptop.hp.elitebook.x360-1030", "label": "EliteBook x360 1030"}]},
+        {"id": "laptop.hp.probook", "label": "ProBook", "children": [
+          {"id": "laptop.hp.probook.440", "label": "ProBook 440"},
+          {"id": "laptop.hp.probook.450", "label": "ProBook 450"}]},
+        {"id": "laptop.hp.omen", "label": "Omen", "children": [
+          {"id": "laptop.hp.omen.15", "label": "Omen 15"},
+          {"id": "laptop.hp.omen.16", "label": "Omen 16"},
+          {"id": "laptop.hp.omen.17", "label": "Omen 17"},
+          {"id": "laptop.hp.omen.transcend-14", "label": "Omen Transcend 14"}]},
+        {"id": "laptop.hp.victus", "label": "Victus", "children": [
+          {"id": "laptop.hp.victus.15", "label": "Victus 15"},
+          {"id": "laptop.hp.victus.16", "label": "Victus 16"}]},
+        {"id": "laptop.hp.hp-laptop", "label": "HP Laptop (HP 14, HP 15, HP 17)"},
+        {"id": "laptop.hp.zbook", "label": "ZBook"}]},
+      {"id": "laptop.apple", "label": "Apple", "children": [
+        {"id": "laptop.apple.macbook-air", "label": "MacBook Air", "children": [
+          {"id": "laptop.apple.macbook-air.intel-2018-2019", "label": "MacBook Air 13-inch, Intel, 2018 or 2019 (butterfly keyboard)"},
+          {"id": "laptop.apple.macbook-air.intel-2020", "label": "MacBook Air 13-inch, Intel, 2020"},
+          {"id": "laptop.apple.macbook-air.m1", "label": "MacBook Air 13-inch, M1"},
+          {"id": "laptop.apple.macbook-air.13-m2-or-later", "label": "MacBook Air 13-inch, M2 or later"},
+          {"id": "laptop.apple.macbook-air.15", "label": "MacBook Air 15-inch"},
+          {"id": "laptop.apple.macbook-air.pre-2018", "label": "MacBook Air, 2017 or earlier"}]},
+        {"id": "laptop.apple.macbook-pro", "label": "MacBook Pro", "children": [
+          {"id": "laptop.apple.macbook-pro.13-2016-2019", "label": "MacBook Pro 13-inch, 2016 to 2019 (butterfly keyboard)"},
+          {"id": "laptop.apple.macbook-pro.13-2020-2022", "label": "MacBook Pro 13-inch, 2020 to 2022"},
+          {"id": "laptop.apple.macbook-pro.15-2016-2019", "label": "MacBook Pro 15-inch, 2016 to 2019 (butterfly keyboard)"},
+          {"id": "laptop.apple.macbook-pro.16-2019", "label": "MacBook Pro 16-inch, Intel, 2019"},
+          {"id": "laptop.apple.macbook-pro.14", "label": "MacBook Pro 14-inch, 2021 or later"},
+          {"id": "laptop.apple.macbook-pro.16", "label": "MacBook Pro 16-inch, 2021 or later"},
+          {"id": "laptop.apple.macbook-pro.pre-2016", "label": "MacBook Pro, 2015 or earlier"}]},
+        {"id": "laptop.apple.macbook", "label": "MacBook (12-inch, 2015 to 2017)"}]},
+      {"id": "laptop.acer", "label": "Acer", "children": [
+        {"id": "laptop.acer.aspire", "label": "Aspire", "children": [
+          {"id": "laptop.acer.aspire.3", "label": "Aspire 3"},
+          {"id": "laptop.acer.aspire.5", "label": "Aspire 5"},
+          {"id": "laptop.acer.aspire.7", "label": "Aspire 7"},
+          {"id": "laptop.acer.aspire.vero", "label": "Aspire Vero"}]},
+        {"id": "laptop.acer.swift", "label": "Swift", "children": [
+          {"id": "laptop.acer.swift.3", "label": "Swift 3"},
+          {"id": "laptop.acer.swift.5", "label": "Swift 5"},
+          {"id": "laptop.acer.swift.x", "label": "Swift X"},
+          {"id": "laptop.acer.swift.go-14", "label": "Swift Go 14"}]},
+        {"id": "laptop.acer.nitro", "label": "Nitro", "children": [
+          {"id": "laptop.acer.nitro.5", "label": "Nitro 5"},
+          {"id": "laptop.acer.nitro.v-15", "label": "Nitro V 15"},
+          {"id": "laptop.acer.nitro.16", "label": "Nitro 16"},
+          {"id": "laptop.acer.nitro.17", "label": "Nitro 17"}]},
+        {"id": "laptop.acer.predator", "label": "Predator", "children": [
+          {"id": "laptop.acer.predator.helios-300", "label": "Predator Helios 300"},
+          {"id": "laptop.acer.predator.helios-16", "label": "Predator Helios 16"},
+          {"id": "laptop.acer.predator.helios-neo-16", "label": "Predator Helios Neo 16"},
+          {"id": "laptop.acer.predator.triton-500", "label": "Predator Triton 500"}]},
+        {"id": "laptop.acer.spin", "label": "Spin", "children": [
+          {"id": "laptop.acer.spin.3", "label": "Spin 3"},
+          {"id": "laptop.acer.spin.5", "label": "Spin 5"}]},
+        {"id": "laptop.acer.travelmate", "label": "TravelMate"},
+        {"id": "laptop.acer.chromebook", "label": "Chromebook"}]},
+      {"id": "laptop.msi", "label": "MSI", "children": [
+        {"id": "laptop.msi.modern", "label": "Modern", "children": [
+          {"id": "laptop.msi.modern.14", "label": "Modern 14"},
+          {"id": "laptop.msi.modern.15", "label": "Modern 15"}]},
+        {"id": "laptop.msi.prestige", "label": "Prestige", "children": [
+          {"id": "laptop.msi.prestige.13", "label": "Prestige 13"},
+          {"id": "laptop.msi.prestige.14", "label": "Prestige 14"},
+          {"id": "laptop.msi.prestige.16", "label": "Prestige 16"}]},
+        {"id": "laptop.msi.katana", "label": "Katana", "children": [
+          {"id": "laptop.msi.katana.15", "label": "Katana 15"},
+          {"id": "laptop.msi.katana.17", "label": "Katana 17"}]},
+        {"id": "laptop.msi.sword", "label": "Sword", "children": [
+          {"id": "laptop.msi.sword.15", "label": "Sword 15"},
+          {"id": "laptop.msi.sword.17", "label": "Sword 17"}]},
+        {"id": "laptop.msi.stealth", "label": "Stealth", "children": [
+          {"id": "laptop.msi.stealth.14", "label": "Stealth 14"},
+          {"id": "laptop.msi.stealth.15", "label": "Stealth 15"},
+          {"id": "laptop.msi.stealth.16", "label": "Stealth 16"},
+          {"id": "laptop.msi.stealth.17", "label": "Stealth 17"}]},
+        {"id": "laptop.msi.raider", "label": "Raider", "children": [
+          {"id": "laptop.msi.raider.ge76", "label": "Raider GE76"},
+          {"id": "laptop.msi.raider.ge78", "label": "Raider GE78"}]},
+        {"id": "laptop.msi.titan", "label": "Titan"},
+        {"id": "laptop.msi.thin-gf63", "label": "Thin GF63"},
+        {"id": "laptop.msi.cyborg-15", "label": "Cyborg 15"},
+        {"id": "laptop.msi.creator", "label": "Creator"},
+        {"id": "laptop.msi.summit", "label": "Summit"}]},
+      {"id": "laptop.microsoft", "label": "Microsoft", "children": [
+        {"id": "laptop.microsoft.surface-laptop", "label": "Surface Laptop", "children": [
+          {"id": "laptop.microsoft.surface-laptop.3", "label": "Surface Laptop 3"},
+          {"id": "laptop.microsoft.surface-laptop.4", "label": "Surface Laptop 4"},
+          {"id": "laptop.microsoft.surface-laptop.5", "label": "Surface Laptop 5"},
+          {"id": "laptop.microsoft.surface-laptop.6", "label": "Surface Laptop 6"},
+          {"id": "laptop.microsoft.surface-laptop.7", "label": "Surface Laptop 7"},
+          {"id": "laptop.microsoft.surface-laptop.go", "label": "Surface Laptop Go"},
+          {"id": "laptop.microsoft.surface-laptop.studio", "label": "Surface Laptop Studio"}]},
+        {"id": "laptop.microsoft.surface-pro", "label": "Surface Pro with Type Cover"},
+        {"id": "laptop.microsoft.surface-book", "label": "Surface Book", "children": [
+          {"id": "laptop.microsoft.surface-book.2", "label": "Surface Book 2"},
+          {"id": "laptop.microsoft.surface-book.3", "label": "Surface Book 3"}]}]},
+      {"id": "laptop.samsung", "label": "Samsung", "children": [
+        {"id": "laptop.samsung.galaxy-book", "label": "Galaxy Book", "children": [
+          {"id": "laptop.samsung.galaxy-book.book2", "label": "Galaxy Book2"},
+          {"id": "laptop.samsung.galaxy-book.book3", "label": "Galaxy Book3"},
+          {"id": "laptop.samsung.galaxy-book.book4", "label": "Galaxy Book4"},
+          {"id": "laptop.samsung.galaxy-book.pro", "label": "Galaxy Book Pro"},
+          {"id": "laptop.samsung.galaxy-book.360", "label": "Galaxy Book 360"},
+          {"id": "laptop.samsung.galaxy-book.ultra", "label": "Galaxy Book Ultra"}]}]},
+      {"id": "laptop.huawei", "label": "Huawei", "children": [
+        {"id": "laptop.huawei.matebook", "label": "MateBook", "children": [
+          {"id": "laptop.huawei.matebook.d-14", "label": "MateBook D 14"},
+          {"id": "laptop.huawei.matebook.d-15", "label": "MateBook D 15"},
+          {"id": "laptop.huawei.matebook.13", "label": "MateBook 13"},
+          {"id": "laptop.huawei.matebook.14", "label": "MateBook 14"},
+          {"id": "laptop.huawei.matebook.x-pro", "label": "MateBook X Pro"}]}]},
+      {"id": "laptop.lg", "label": "LG", "children": [
+        {"id": "laptop.lg.gram", "label": "Gram", "children": [
+          {"id": "laptop.lg.gram.14", "label": "Gram 14"},
+          {"id": "laptop.lg.gram.15", "label": "Gram 15"},
+          {"id": "laptop.lg.gram.16", "label": "Gram 16"},
+          {"id": "laptop.lg.gram.17", "label": "Gram 17"}]}]},
+      {"id": "laptop.razer", "label": "Razer", "children": [
+        {"id": "laptop.razer.blade", "label": "Blade", "children": [
+          {"id": "laptop.razer.blade.14", "label": "Blade 14"},
+          {"id": "laptop.razer.blade.15", "label": "Blade 15"},
+          {"id": "laptop.razer.blade.16", "label": "Blade 16"},
+          {"id": "laptop.razer.blade.17", "label": "Blade 17"},
+          {"id": "laptop.razer.blade.stealth-13", "label": "Blade Stealth 13"}]}]},
+      {"id": "laptop.gigabyte", "label": "Gigabyte", "children": [
+        {"id": "laptop.gigabyte.aero", "label": "Aero"},
+        {"id": "laptop.gigabyte.aorus", "label": "Aorus"},
+        {"id": "laptop.gigabyte.g5", "label": "G5"}]},
+      {"id": "laptop.framework", "label": "Framework", "children": [
+        {"id": "laptop.framework.laptop-13", "label": "Framework Laptop 13"},
+        {"id": "laptop.framework.laptop-16", "label": "Framework Laptop 16"}]}
+    ]
+  },
+  "layouts": [
+    {"id": "us-qwerty", "label": "English (US), QWERTY"},
+    {"id": "us-international", "label": "English (US International)"},
+    {"id": "uk-qwerty", "label": "English (UK), QWERTY"},
+    {"id": "hebrew-english", "label": "Hebrew keyboard, typing in English (US)"},
+    {"id": "arabic-english", "label": "Arabic keyboard, typing in English (US)"},
+    {"id": "russian-english", "label": "Russian keyboard, typing in English (US)"},
+    {"id": "german-qwertz", "label": "German, QWERTZ"},
+    {"id": "french-azerty", "label": "French, AZERTY"},
+    {"id": "spanish", "label": "Spanish"},
+    {"id": "italian", "label": "Italian"},
+    {"id": "nordic", "label": "Nordic (Danish, Finnish, Norwegian, Swedish)"},
+    {"id": "other", "label": "Other"},
+    {"id": "unknown", "label": "I don't know"}
+  ],
+  "microphone_types": [
+    {"id": "builtin", "label": "Built into the laptop or computer"},
+    {"id": "external", "label": "External (USB microphone, headset, webcam, earbuds)"},
+    {"id": "unknown", "label": "I don't know"}
+  ]
+}

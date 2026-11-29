@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Keyboard Sound Typing Study</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Keyboard Sound Typing Study</div>
+    <div id="rec-indicator" class="rec" role="status" aria-live="polite" hidden>
+      <span class="rec-dot" aria-hidden="true"></span>
+      <span>Recording</span>
+      <span id="rec-timer">0:00</span>
+    </div>
+  </header>
+
+  <div id="placeholder-banner" class="banner warn" hidden>
+    Operator notice: the consent text still contains placeholder wording. Fill in the
+    [consent] section of config/server.toml before sharing this site.
+  </div>
+
+  <main id="app">
+    <noscript><p class="card">This study needs JavaScript to record audio and key timing.</p></noscript>
+
+    <section data-screen="loading" class="card">
+      <p>Loading&hellip;</p>
+    </section>
+
+    <section data-screen="fatal" class="card" hidden>
+      <h1>Something is not working</h1>
+      <p id="fatal-message"></p>
+      <button type="button" id="fatal-reload">Reload the page</button>
+    </section>
+
+    <section data-screen="invite" class="card" hidden>
+      <h1>Invite code</h1>
+      <p>This study is open to invited participants only. Enter the code you were given.</p>
+      <form id="invite-form" autocomplete="off">
+        <label for="invite-input">Invite code</label>
+        <input id="invite-input" type="text" autocomplete="off" spellcheck="false" required>
+        <button type="submit" class="primary">Continue</button>
+      </form>
+      <p id="invite-error" class="error" role="alert"></p>
+    </section>
+
+    <section data-screen="intro" class="card" hidden>
+      <h1>Welcome</h1>
+      <p>You will type a few short passages while your computer's microphone records the sound
+        of the keyboard. Before anything is recorded, please read what is captured and agree to it.</p>
+      <button type="button" id="intro-open-consent" class="primary">Read the information and continue</button>
+    </section>
+
+    <section data-screen="declined" class="card" hidden>
+      <h1>No problem</h1>
+      <p>You did not agree, so nothing was recorded and nothing was uploaded. You can close this page.</p>
+      <button type="button" id="declined-review">Read the information again</button>
+    </section>
+
+    <section data-screen="mic" class="card" hidden>
+      <h1>Connect the microphone</h1>
+      <p>Your browser will now ask for permission to use the microphone. Choose a microphone that
+        is built into this computer or plugged into it. Permission is asked once and used for the
+        whole session; recording only happens during typing rounds.</p>
+      <button type="button" id="mic-allow" class="primary">Allow microphone</button>
+      <div id="mic-error" class="notice error" role="alert" hidden>
+        <p id="mic-error-text"></p>
+        <p id="mic-error-help"></p>
+      </div>
+    </section>
+
+    <section data-screen="hardware" class="card" hidden>
+      <h1>Your keyboard and microphone <span class="optional">optional</span></h1>
+      <p>These details help us compare devices. They never change what you are asked to type.
+        Answer what you know, or skip the whole form.</p>
+      <form id="hw-form" autocomplete="off">
+        <fieldset>
+          <legend>Which keyboard will you type on?</legend>
+          <label class="radio"><input type="radio" name="kbtype" value="external"> An external keyboard (USB or wireless)</label>
+          <label class="radio"><input type="radio" name="kbtype" value="builtin"> The keyboard built into my laptop</label>
+          <label class="radio"><input type="radio" name="kbtype" value="unknown"> I don't know</label>
+        </fieldset>
+        <div id="hw-levels" hidden>
+          <div id="hw-level-1"></div>
+          <div id="hw-level-2"></div>
+          <div id="hw-level-3"></div>
+          <div class="field">
+            <label for="hw-freetext">Product name, if it is not in the lists (optional)</label>
+            <input id="hw-freetext" type="text" maxlength="200" autocomplete="off" spellcheck="false"
+              placeholder="For example: the name printed on the keyboard or laptop">
+          </div>
+        </div>
+        <div class="field">
+          <label for="hw-layout">Keyboard layout</label>
+          <select id="hw-layout"><option value="">Choose&hellip;</option></select>
+        </div>
+        <fieldset>
+          <legend>Which microphone will record?</legend>
+          <div id="hw-mic-options"></div>
+        </fieldset>
+        <div class="actions">
+          <button type="submit" id="hw-continue" class="primary">Continue</button>
+          <button type="button" id="hw-skip">Skip this form</button>
+        </div>
+      </form>
+    </section>
+
+    <section data-screen="ready" class="card" hidden>
+      <h1 id="ready-title">Round 1</h1>
+      <p id="ready-note" class="notice" hidden></p>
+      <div id="mic-lost" class="notice error" role="alert" hidden>
+        <p><strong>The microphone is disconnected.</strong> It was unplugged, or the permission was
+          taken away.</p>
+        <p>To continue: plug it back in if needed, click the lock or microphone icon next to the
+          address bar, set Microphone to &ldquo;Allow&rdquo;, then press the button below.</p>
+        <button type="button" id="mic-reconnect">Reconnect microphone</button>
+        <p id="mic-reconnect-error" class="error"></p>
+      </div>
+      <ul class="rules compact">
+        <li>Use a physical keyboard and a built-in or external computer microphone.</li>
+        <li>Type naturally. Press one character-producing key at a time. Shift is allowed for uppercase letters and punctuation.</li>
+        <li>Use the top row for numbers. Avoid the numpad and keyboard shortcuts.</li>
+        <li>Keep the room quiet. Avoid talking, music, and other nearby sounds.</li>
+        <li>Keep the typing tab focused.</li>
+      </ul>
+      <p>Recording starts when you press the button and stops by itself about a second after you
+        finish the passage. Mistakes are fine: remove them with Backspace and carry on.</p>
+      <div class="actions">
+        <button type="button" id="start-round" class="primary">Start round</button>
+        <button type="button" id="end-session">End session</button>
+      </div>
+      <h2 id="rounds-heading" hidden>Rounds in this session</h2>
+      <ul id="rounds-list" class="rounds"></ul>
+    </section>
+
+    <section data-screen="round" class="card wide" hidden>
+      <p id="phase-banner" class="phase" role="status" aria-live="polite"></p>
+      <div id="typing" class="typing">
+        <div class="passage" data-role="passage" aria-label="Text to type"></div>
+        <div class="progress-row">
+          <div class="progress"><div class="progress-bar" data-role="progress"></div></div>
+          <span class="progress-text" data-role="progress-text">0 / 0</span>
+        </div>
+        <p class="feedback" data-role="feedback" role="status" aria-live="assertive"></p>
+      </div>
+      <div class="round-footer">
+        <div class="meter" title="Microphone level"><div id="meter-bar" class="meter-bar"></div></div>
+        <button type="button" id="discard-round">Stop and discard this round</button>
+      </div>
+    </section>
+
+    <section data-screen="review" class="card" hidden>
+      <h1>Round finished</h1>
+      <p>Nothing has been uploaded yet. Check the summary, listen if you like, then decide.</p>
+      <dl id="review-stats" class="stats"></dl>
+      <ul id="review-warnings" class="warnings"></ul>
+      <p id="review-flags" class="notice" hidden></p>
+      <div class="field">
+        <label for="review-audio">Listen to what was recorded</label>
+        <audio id="review-audio" controls preload="metadata"></audio>
+      </div>
+      <div class="actions">
+        <button type="button" id="review-submit" class="primary">Submit round</button>
+        <button type="button" id="review-redo">Redo this passage</button>
+        <button type="button" id="review-discard">Discard round</button>
+      </div>
+      <p class="small">Redo and Discard delete this recording from your browser; it is never uploaded.</p>
+    </section>
+
+    <section data-screen="interrupted" class="card" hidden>
+      <h1>Round interrupted</h1>
+      <p id="interrupted-reason"></p>
+      <p id="interrupted-help"></p>
+      <div class="actions">
+        <button type="button" id="interrupted-retry" class="primary">Retry this passage</button>
+        <button type="button" id="interrupted-submit">Submit what I typed so far</button>
+        <button type="button" id="interrupted-end">End session</button>
+      </div>
+      <p id="interrupted-error" class="error" role="alert"></p>
+      <p class="small">Retry deletes the partial recording from your browser; it is never uploaded.
+        &ldquo;Submit what I typed so far&rdquo; uploads the recording up to the interruption.</p>
+    </section>
+
+    <section data-screen="finished" class="card" hidden>
+      <h1>Thank you!</h1>
+      <p id="finished-summary"></p>
+      <p>The microphone has been released.</p>
+      <ul id="finished-rounds" class="rounds"></ul>
+      <h2>Your IDs</h2>
+      <p>Keep your participant ID if you may want your data deleted later.</p>
+      <dl class="stats">
+        <dt>Participant ID</dt><dd><code id="finished-pid"></code></dd>
+        <dt>Session ID</dt><dd><code id="finished-sid"></code></dd>
+      </dl>
+      <p id="finished-deletion"></p>
+      <button type="button" id="finished-new">Start a new session</button>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <span id="api-status" class="api-status" data-state="unknown">Server: checking&hellip;</span>
+    <span>Participant ID: <code id="footer-pid"></code></span>
+    <a href="debug.html">Diagnostics</a>
+  </footer>
+
+  <dialog id="consent-dialog" aria-labelledby="consent-title">
+    <form method="dialog" id="consent-form">
+      <h1 id="consent-title">Before you start: what is recorded</h1>
+      <div class="consent-body" tabindex="0" role="region" aria-label="Study information">
+        <p>This is a research study on recognising keyboard keys from the sound they make.
+          It is run by: <span id="consent-operator"></span></p>
+
+        <h2>What is captured</h2>
+        <ul>
+          <li><strong>Audio</strong> from your computer's microphone during each typing round. The
+            microphone picks up everything it can hear: your key presses and any other sound in the room.</li>
+          <li><strong>Every key you press and release during a round</strong>: which physical key,
+            which character it produced, and precise timing.</li>
+          <li>The <strong>keyboard and microphone details</strong> you choose to give (optional).</li>
+          <li><strong>Technical details</strong>: browser and operating system version, audio
+            settings, and a random participant ID. No name, no email address, no account.</li>
+        </ul>
+
+        <h2>When capture is active</h2>
+        <p>Only during a typing round: from the moment you press &ldquo;Start round&rdquo; until the
+          round ends or you stop it. A red <strong>Recording</strong> indicator is shown the whole
+          time. Between rounds the microphone stays connected (your browser may keep showing its
+          microphone icon), but nothing is recorded or kept, and keys are not logged.</p>
+
+        <h2>What gets uploaded</h2>
+        <p>After each round you see a summary and can listen to the recording. Only when you press
+          <strong>Submit</strong> is that round's audio, key log and details uploaded. Rounds you
+          discard or redo are deleted in your browser and never uploaded.</p>
+
+        <h2>Who can access it</h2>
+        <p><span id="consent-access"></span> <span id="consent-use"></span></p>
+
+        <h2>How to request deletion</h2>
+        <p id="consent-deletion"></p>
+        <p>Contact: <span id="consent-contact"></span></p>
+        <p>Your participant ID: <code id="consent-pid"></code>
+          <button type="button" id="consent-copy-pid" class="link">Copy</button></p>
+
+        <h2>Rules for a good recording</h2>
+        <ul class="rules">
+          <li>Use a physical keyboard and a built-in or external computer microphone.</li>
+          <li>Type naturally. Press one character-producing key at a time. Shift is allowed for uppercase letters and punctuation.</li>
+          <li>Use the top row for numbers. Avoid the numpad and keyboard shortcuts.</li>
+          <li>Keep the room quiet. Avoid talking, music, and other nearby sounds.</li>
+          <li>Keep the typing tab focused.</li>
+        </ul>
+      </div>
+      <label class="checkbox">
+        <input type="checkbox" id="consent-check">
+        I have read this. I agree to take part and to the recording and upload described above.
+      </label>
+      <div class="actions">
+        <button type="button" id="consent-agree" class="primary" disabled>I agree, continue</button>
+        <button type="button" id="consent-decline">I do not agree</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

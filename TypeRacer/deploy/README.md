@@ -1,0 +1,113 @@
+# Deploying on the always-on Windows computer
+
+These files have been written but **not run on the target machine**. Go through the steps
+once and check each result.
+
+## What runs where
+
+```
+participant's browser  --HTTPS 443-->  Caddy  --HTTP-->  backend on 127.0.0.1:8000
+                                       (certificate)      (site + API + storage)
+```
+
+- **Exposed to the internet:** TCP 443 (the site) and TCP 80 (certificate renewal and the
+  redirect to HTTPS). Nothing else.
+- **Not exposed:** port 8000. The backend listens on the loopback address only.
+- **Storage:** the `data_dir` set in `config\server.toml`. It is never served over HTTP.
+
+## 1. Install the app
+
+1. Install **Python 3.14** (python.org installer, tick "Add python.exe to PATH").
+2. Copy this `TypeRacer` folder to the computer, for example `C:\TypeRacer`.
+3. In PowerShell, in that folder:
+
+   ```powershell
+   .\setup.ps1
+   .\typeracer.ps1 init-config
+   ```
+
+   If PowerShell refuses to run scripts: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+
+4. Edit `config\server.toml`:
+   - `data_dir`: an absolute path with enough space, outside this folder, for example
+     `"D:/typeracer-data"`. One minute of audio is about 11 MB.
+   - `trust_proxy_headers = true`, because Caddy is in front.
+   - `[consent]`: replace every `REPLACE` text. Participants read this before agreeing.
+   - `[[invite]]`: keep the generated code, or add one block per group of friends.
+5. Test on the machine itself: `.\typeracer.ps1 serve`, open `http://localhost:8000/debug.html`,
+   then stop it with Ctrl+C.
+
+## 2. Give the computer a name on the internet
+
+1. Get a domain or a free dynamic-DNS name (for example from DuckDNS or No-IP) and point it at
+   your home's public IP address. Install the provider's updater if the address changes.
+2. In the router: give the computer a fixed local address, then forward **TCP 80 and 443** to it.
+3. Check that your provider gives you a real public address. If the router's WAN address
+   differs from what a "what is my IP" site shows, you are behind carrier NAT and port
+   forwarding cannot work; see "If port forwarding is impossible" below.
+
+## 3. Install and configure Caddy
+
+1. Install Caddy: `winget install CaddyServer.Caddy` (or download `caddy.exe` and put it on PATH).
+2. Edit `deploy\Caddyfile`: replace `typing.example.com` with your name.
+3. Check it: `caddy validate --config deploy\Caddyfile`.
+4. Try it by hand, with the backend running in another window:
+   `caddy run --config deploy\Caddyfile`. On first start Caddy fetches the certificate; that
+   needs ports 80 and 443 to reach this computer.
+
+## 4. Start everything at boot
+
+From an **elevated** PowerShell:
+
+```powershell
+.\deploy\windows\install_tasks.ps1
+```
+
+It registers two scheduled tasks ("TypeRacer Backend" and "TypeRacer Caddy") that start at
+boot and restart themselves, and opens Windows Firewall for inbound 80 and 443.
+`.\deploy\windows\install_tasks.ps1 -Uninstall` removes the tasks and the firewall rule and
+leaves data and configuration alone.
+
+Also set the computer to never sleep (Settings, System, Power), and reboot once to confirm
+both tasks come back.
+
+## 5. Check from outside
+
+From a phone on mobile data, or any other network:
+
+1. `https://<your name>/api/health` shows `"status":"ok"` and `"storage_writable":true`.
+2. `https://<your name>/debug.html`: section 1 is all OK, and the microphone test in section 3 works.
+3. `https://<your name>/?invite=<code>`: do one round and submit it. On the server,
+   `.\typeracer.ps1 list` shows it.
+4. `http://<your name>:8000/` must **not** load.
+
+## Day to day
+
+| Task | How |
+|---|---|
+| See what came in | `.\typeracer.ps1 list`, `.\typeracer.ps1 coverage` |
+| Export the dataset | `.\typeracer.ps1 export --zip` writes `exports\dataset-<time>\` and a zip |
+| Delete someone's data | `.\typeracer.ps1 delete --participant P-XXXXXXXXXX` |
+| Check stored files | `.\typeracer.ps1 verify-storage` |
+| Backend log | `<data_dir>\logs\backend.log` |
+| Upload and deletion history | `<data_dir>\logs\audit.log` |
+| Task wrapper logs | `deploy\windows\service.log`, `deploy\windows\caddy.log` |
+| Restart the backend | `Stop-ScheduledTask "TypeRacer Backend"; Start-ScheduledTask "TypeRacer Backend"`. If port 8000 stays busy afterwards, end the leftover `python.exe` in Task Manager and start the task again. |
+| Back up | Copy the whole `data_dir` while idle. Each round folder is self-contained. |
+| Update the app | Replace the `frontend`, `backend`, `tools` folders, run `.\setup.ps1`, restart the backend task. `config\server.toml` and `data_dir` stay as they are. |
+
+Invite codes are read at startup, so restart the backend after editing them. To stop
+collecting, remove the invite codes or run the uninstall command.
+
+## If port forwarding is impossible
+
+The backend does not care what sits in front of it, as long as the browser sees HTTPS and one
+origin. Two alternatives that need no open ports, neither of them set up here:
+
+- **Cloudflare Tunnel**: `cloudflared` on this computer forwards a hostname to
+  `http://127.0.0.1:8000`. Needs a Cloudflare account and a domain there.
+- **Tailscale Funnel**: `tailscale funnel 8000` gives a public `https://<machine>.<tailnet>.ts.net`
+  address. Needs a Tailscale account.
+
+With either, skip Caddy and the "TypeRacer Caddy" task, and note that the provider sees the
+traffic in transit.

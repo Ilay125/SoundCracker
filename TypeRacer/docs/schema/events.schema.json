@@ -1,0 +1,450 @@
+{
+  "$defs": {
+    "FlaggedInterval": {
+      "additionalProperties": false,
+      "description": "A stretch of the recording where a typing rule was broken (audio is kept).",
+      "properties": {
+        "type": {
+          "const": "overlap",
+          "title": "Type",
+          "type": "string"
+        },
+        "start_seq": {
+          "minimum": 0,
+          "title": "Start Seq",
+          "type": "integer"
+        },
+        "end_seq": {
+          "minimum": 0,
+          "title": "End Seq",
+          "type": "integer"
+        },
+        "start_time_ms": {
+          "title": "Start Time Ms",
+          "type": "number"
+        },
+        "end_time_ms": {
+          "title": "End Time Ms",
+          "type": "number"
+        },
+        "start_sample": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Start Sample"
+        },
+        "end_sample": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "End Sample"
+        },
+        "codes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Codes",
+          "type": "array"
+        },
+        "key_event_seqs": {
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 2000,
+          "title": "Key Event Seqs",
+          "type": "array"
+        },
+        "closed_by": {
+          "enum": [
+            "release",
+            "round_end"
+          ],
+          "title": "Closed By",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "start_seq",
+        "end_seq",
+        "start_time_ms",
+        "end_time_ms",
+        "start_sample",
+        "end_sample",
+        "codes",
+        "key_event_seqs",
+        "closed_by"
+      ],
+      "title": "FlaggedInterval",
+      "type": "object"
+    },
+    "KeyEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "description": "Round-wide sequence number shared with the timeline",
+          "minimum": 0,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "type": {
+          "enum": [
+            "keydown",
+            "keyup"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "event_time_ms": {
+          "description": "KeyboardEvent.timeStamp (raw)",
+          "title": "Event Time Ms",
+          "type": "number"
+        },
+        "handler_time_ms": {
+          "description": "performance.now() inside the handler (raw)",
+          "title": "Handler Time Ms",
+          "type": "number"
+        },
+        "handler_context_time_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "AudioContext.currentTime inside the handler (raw)",
+          "title": "Handler Context Time S"
+        },
+        "est_sample_offset": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Estimated 0-based sample index in audio.wav",
+          "title": "Est Sample Offset"
+        },
+        "code": {
+          "description": "Physical key, KeyboardEvent.code",
+          "maxLength": 40,
+          "title": "Code",
+          "type": "string"
+        },
+        "key": {
+          "description": "Produced character or key name, KeyboardEvent.key",
+          "maxLength": 40,
+          "title": "Key",
+          "type": "string"
+        },
+        "location": {
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Location",
+          "type": "integer"
+        },
+        "repeat": {
+          "title": "Repeat",
+          "type": "boolean"
+        },
+        "modifiers": {
+          "$ref": "#/$defs/Modifiers"
+        },
+        "is_composing": {
+          "title": "Is Composing",
+          "type": "boolean"
+        },
+        "phase": {
+          "enum": [
+            "lead_in",
+            "typing",
+            "tail"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "expected_char": {
+          "anyOf": [
+            {
+              "maxLength": 4,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Target character when the event arrived",
+          "title": "Expected Char"
+        },
+        "passage_pos": {
+          "description": "Index of expected_char in the passage when the event arrived",
+          "minimum": 0,
+          "title": "Passage Pos",
+          "type": "integer"
+        },
+        "error_buffer_len": {
+          "description": "Uncorrected typos pending when the event arrived",
+          "minimum": 0,
+          "title": "Error Buffer Len",
+          "type": "integer"
+        },
+        "classification": {
+          "enum": [
+            "match",
+            "typo",
+            "edit",
+            "modifier",
+            "release",
+            "rejected"
+          ],
+          "title": "Classification",
+          "type": "string"
+        },
+        "rejection_reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "overlap",
+                "numpad",
+                "repeat",
+                "modifier_combo",
+                "both_shifts",
+                "caps_lock",
+                "unsupported_key",
+                "unsupported_char",
+                "composition",
+                "not_active"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rejection Reason"
+        },
+        "effect": {
+          "enum": [
+            "advance",
+            "error_added",
+            "error_removed",
+            "none"
+          ],
+          "title": "Effect",
+          "type": "string"
+        },
+        "flags": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Flags",
+          "type": "array"
+        },
+        "paired_seq": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "keyup: seq of its keydown; keydown: seq of its keyup",
+          "title": "Paired Seq"
+        }
+      },
+      "required": [
+        "seq",
+        "type",
+        "event_time_ms",
+        "handler_time_ms",
+        "handler_context_time_s",
+        "est_sample_offset",
+        "code",
+        "key",
+        "location",
+        "repeat",
+        "modifiers",
+        "is_composing",
+        "phase",
+        "expected_char",
+        "passage_pos",
+        "error_buffer_len",
+        "classification",
+        "effect",
+        "flags"
+      ],
+      "title": "KeyEvent",
+      "type": "object"
+    },
+    "Modifiers": {
+      "additionalProperties": false,
+      "properties": {
+        "shift": {
+          "title": "Shift",
+          "type": "boolean"
+        },
+        "ctrl": {
+          "title": "Ctrl",
+          "type": "boolean"
+        },
+        "alt": {
+          "title": "Alt",
+          "type": "boolean"
+        },
+        "meta": {
+          "title": "Meta",
+          "type": "boolean"
+        },
+        "caps_lock": {
+          "title": "Caps Lock",
+          "type": "boolean"
+        },
+        "num_lock": {
+          "title": "Num Lock",
+          "type": "boolean"
+        },
+        "alt_graph": {
+          "title": "Alt Graph",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "shift",
+        "ctrl",
+        "alt",
+        "meta",
+        "caps_lock",
+        "num_lock",
+        "alt_graph"
+      ],
+      "title": "Modifiers",
+      "type": "object"
+    },
+    "TimelineEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "minimum": 0,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "type": {
+          "maxLength": 40,
+          "title": "Type",
+          "type": "string"
+        },
+        "time_ms": {
+          "title": "Time Ms",
+          "type": "number"
+        },
+        "time_source": {
+          "enum": [
+            "performance.now",
+            "event.timeStamp",
+            "clock_mapping"
+          ],
+          "title": "Time Source",
+          "type": "string"
+        },
+        "est_sample_offset": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Est Sample Offset"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        }
+      },
+      "required": [
+        "seq",
+        "type",
+        "time_ms",
+        "time_source",
+        "est_sample_offset"
+      ],
+      "title": "TimelineEvent",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "round_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Round Id",
+      "type": "string"
+    },
+    "key_events": {
+      "items": {
+        "$ref": "#/$defs/KeyEvent"
+      },
+      "maxItems": 50000,
+      "title": "Key Events",
+      "type": "array"
+    },
+    "timeline": {
+      "items": {
+        "$ref": "#/$defs/TimelineEvent"
+      },
+      "maxItems": 5000,
+      "title": "Timeline",
+      "type": "array"
+    },
+    "flagged_intervals": {
+      "items": {
+        "$ref": "#/$defs/FlaggedInterval"
+      },
+      "maxItems": 5000,
+      "title": "Flagged Intervals",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "round_id",
+    "key_events",
+    "timeline",
+    "flagged_intervals"
+  ],
+  "title": "Events",
+  "type": "object"
+}

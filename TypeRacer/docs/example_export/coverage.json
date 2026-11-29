@@ -1,0 +1,1121 @@
+{
+  "charset_id": "us-en-v1",
+  "definition": "clean = keydown classified match/typo/edit/modifier outside flagged overlap intervals; flagged = any other non-repeat keydown",
+  "pooled": {
+    "rounds": 1,
+    "participants": 1,
+    "audio_minutes": 0.04,
+    "characters": {
+      "a": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "b": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "c": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "d": {
+        "clean": 2,
+        "flagged": 0
+      },
+      "e": {
+        "clean": 4,
+        "flagged": 0
+      },
+      "f": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "g": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "h": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "i": {
+        "clean": 4,
+        "flagged": 0
+      },
+      "j": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "k": {
+        "clean": 0,
+        "flagged": 1
+      },
+      "l": {
+        "clean": 2,
+        "flagged": 0
+      },
+      "m": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "n": {
+        "clean": 3,
+        "flagged": 0
+      },
+      "o": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "p": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "q": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "r": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "s": {
+        "clean": 3,
+        "flagged": 0
+      },
+      "t": {
+        "clean": 2,
+        "flagged": 0
+      },
+      "u": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "v": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "w": {
+        "clean": 2,
+        "flagged": 0
+      },
+      "x": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "y": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "z": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "A": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "B": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "C": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "D": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "E": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "F": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "G": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "H": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "I": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "J": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "K": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "L": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "M": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "N": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "O": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "P": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "Q": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "R": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "S": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "T": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "U": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "V": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "W": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "X": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "Y": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "Z": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "0": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "1": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "2": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "3": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "4": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "5": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "6": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "7": {
+        "clean": 0,
+        "flagged": 1
+      },
+      "8": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "9": {
+        "clean": 0,
+        "flagged": 0
+      },
+      " ": {
+        "clean": 7,
+        "flagged": 0
+      },
+      "'": {
+        "clean": 0,
+        "flagged": 0
+      },
+      ",": {
+        "clean": 1,
+        "flagged": 0
+      },
+      ".": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "?": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "!": {
+        "clean": 1,
+        "flagged": 0
+      },
+      ":": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "\"": {
+        "clean": 2,
+        "flagged": 0
+      },
+      "(": {
+        "clean": 1,
+        "flagged": 0
+      },
+      ")": {
+        "clean": 1,
+        "flagged": 0
+      },
+      ";": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "-": {
+        "clean": 1,
+        "flagged": 0
+      }
+    },
+    "physical_keys": {
+      "Backspace": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "Comma": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "Digit0": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "Digit1": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "Digit2": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "Digit3": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "Digit4": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "Digit5": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "Digit6": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "Digit7": {
+        "clean": 0,
+        "flagged": 1
+      },
+      "Digit8": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "Digit9": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "KeyA": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "KeyB": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "KeyC": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "KeyD": {
+        "clean": 2,
+        "flagged": 0
+      },
+      "KeyE": {
+        "clean": 4,
+        "flagged": 0
+      },
+      "KeyF": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "KeyG": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "KeyH": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "KeyI": {
+        "clean": 5,
+        "flagged": 0
+      },
+      "KeyJ": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "KeyK": {
+        "clean": 0,
+        "flagged": 1
+      },
+      "KeyL": {
+        "clean": 2,
+        "flagged": 0
+      },
+      "KeyM": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "KeyN": {
+        "clean": 3,
+        "flagged": 0
+      },
+      "KeyO": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "KeyP": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "KeyQ": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "KeyR": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "KeyS": {
+        "clean": 3,
+        "flagged": 0
+      },
+      "KeyT": {
+        "clean": 2,
+        "flagged": 0
+      },
+      "KeyU": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "KeyV": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "KeyW": {
+        "clean": 2,
+        "flagged": 0
+      },
+      "KeyX": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "KeyY": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "KeyZ": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "Minus": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "Period": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "Quote": {
+        "clean": 2,
+        "flagged": 0
+      },
+      "Semicolon": {
+        "clean": 2,
+        "flagged": 0
+      },
+      "ShiftLeft": {
+        "clean": 10,
+        "flagged": 0
+      },
+      "ShiftRight": {
+        "clean": 0,
+        "flagged": 0
+      },
+      "Slash": {
+        "clean": 1,
+        "flagged": 0
+      },
+      "Space": {
+        "clean": 7,
+        "flagged": 0
+      }
+    },
+    "characters_never_seen": [
+      "b",
+      "f",
+      "g",
+      "h",
+      "j",
+      "k",
+      "m",
+      "p",
+      "q",
+      "r",
+      "v",
+      "y",
+      "z",
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
+      "R",
+      "S",
+      "T",
+      "U",
+      "V",
+      "W",
+      "X",
+      "Z",
+      "0",
+      "1",
+      "2",
+      "3",
+      "6",
+      "7",
+      "8",
+      "9",
+      "'",
+      "."
+    ],
+    "physical_keys_never_seen": [
+      "Digit2",
+      "Digit3",
+      "Digit6",
+      "Digit7",
+      "Digit8",
+      "KeyB",
+      "KeyF",
+      "KeyG",
+      "KeyH",
+      "KeyJ",
+      "KeyK",
+      "KeyM",
+      "KeyP",
+      "KeyR",
+      "KeyV",
+      "KeyZ",
+      "Period",
+      "ShiftRight"
+    ]
+  },
+  "by_hardware": {
+    "kb.keychron.k.k2": {
+      "label": "Keychron / K series / K2",
+      "rounds": 1,
+      "participants": 1,
+      "audio_minutes": 0.04,
+      "characters": {
+        "a": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "b": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "c": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "d": {
+          "clean": 2,
+          "flagged": 0
+        },
+        "e": {
+          "clean": 4,
+          "flagged": 0
+        },
+        "f": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "g": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "h": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "i": {
+          "clean": 4,
+          "flagged": 0
+        },
+        "j": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "k": {
+          "clean": 0,
+          "flagged": 1
+        },
+        "l": {
+          "clean": 2,
+          "flagged": 0
+        },
+        "m": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "n": {
+          "clean": 3,
+          "flagged": 0
+        },
+        "o": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "p": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "q": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "r": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "s": {
+          "clean": 3,
+          "flagged": 0
+        },
+        "t": {
+          "clean": 2,
+          "flagged": 0
+        },
+        "u": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "v": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "w": {
+          "clean": 2,
+          "flagged": 0
+        },
+        "x": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "y": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "z": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "A": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "B": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "C": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "D": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "E": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "F": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "G": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "H": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "I": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "J": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "K": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "L": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "M": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "N": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "O": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "P": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "Q": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "R": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "S": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "T": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "U": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "V": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "W": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "X": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "Y": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "Z": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "0": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "1": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "2": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "3": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "4": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "5": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "6": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "7": {
+          "clean": 0,
+          "flagged": 1
+        },
+        "8": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "9": {
+          "clean": 0,
+          "flagged": 0
+        },
+        " ": {
+          "clean": 7,
+          "flagged": 0
+        },
+        "'": {
+          "clean": 0,
+          "flagged": 0
+        },
+        ",": {
+          "clean": 1,
+          "flagged": 0
+        },
+        ".": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "?": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "!": {
+          "clean": 1,
+          "flagged": 0
+        },
+        ":": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "\"": {
+          "clean": 2,
+          "flagged": 0
+        },
+        "(": {
+          "clean": 1,
+          "flagged": 0
+        },
+        ")": {
+          "clean": 1,
+          "flagged": 0
+        },
+        ";": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "-": {
+          "clean": 1,
+          "flagged": 0
+        }
+      },
+      "physical_keys": {
+        "Backspace": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "Comma": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "Digit0": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "Digit1": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "Digit2": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "Digit3": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "Digit4": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "Digit5": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "Digit6": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "Digit7": {
+          "clean": 0,
+          "flagged": 1
+        },
+        "Digit8": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "Digit9": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "KeyA": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "KeyB": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "KeyC": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "KeyD": {
+          "clean": 2,
+          "flagged": 0
+        },
+        "KeyE": {
+          "clean": 4,
+          "flagged": 0
+        },
+        "KeyF": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "KeyG": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "KeyH": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "KeyI": {
+          "clean": 5,
+          "flagged": 0
+        },
+        "KeyJ": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "KeyK": {
+          "clean": 0,
+          "flagged": 1
+        },
+        "KeyL": {
+          "clean": 2,
+          "flagged": 0
+        },
+        "KeyM": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "KeyN": {
+          "clean": 3,
+          "flagged": 0
+        },
+        "KeyO": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "KeyP": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "KeyQ": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "KeyR": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "KeyS": {
+          "clean": 3,
+          "flagged": 0
+        },
+        "KeyT": {
+          "clean": 2,
+          "flagged": 0
+        },
+        "KeyU": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "KeyV": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "KeyW": {
+          "clean": 2,
+          "flagged": 0
+        },
+        "KeyX": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "KeyY": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "KeyZ": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "Minus": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "Period": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "Quote": {
+          "clean": 2,
+          "flagged": 0
+        },
+        "Semicolon": {
+          "clean": 2,
+          "flagged": 0
+        },
+        "ShiftLeft": {
+          "clean": 10,
+          "flagged": 0
+        },
+        "ShiftRight": {
+          "clean": 0,
+          "flagged": 0
+        },
+        "Slash": {
+          "clean": 1,
+          "flagged": 0
+        },
+        "Space": {
+          "clean": 7,
+          "flagged": 0
+        }
+      },
+      "characters_never_seen": [
+        "b",
+        "f",
+        "g",
+        "h",
+        "j",
+        "k",
+        "m",
+        "p",
+        "q",
+        "r",
+        "v",
+        "y",
+        "z",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "W",
+        "X",
+        "Z",
+        "0",
+        "1",
+        "2",
+        "3",
+        "6",
+        "7",
+        "8",
+        "9",
+        "'",
+        "."
+      ],
+      "physical_keys_never_seen": [
+        "Digit2",
+        "Digit3",
+        "Digit6",
+        "Digit7",
+        "Digit8",
+        "KeyB",
+        "KeyF",
+        "KeyG",
+        "KeyH",
+        "KeyJ",
+        "KeyK",
+        "KeyM",
+        "KeyP",
+        "KeyR",
+        "KeyV",
+        "KeyZ",
+        "Period",
+        "ShiftRight"
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+# TypeRacer dataset-collection server configuration.
+#
+# Copy to config/server.toml (which is git-ignored) and edit, or run
+#     python -m typeracer_backend init-config
+# which makes the copy and fills in a random invite code.
+
+[server]
+# The backend listens here. Keep 127.0.0.1 when Caddy runs on the same machine
+# and proxies to it; never expose this port directly to the internet.
+host = "127.0.0.1"
+port = 8000
+
+# Where recordings, logs and upload staging live. A relative path is relative
+# to the TypeRacer/ folder. For the real deployment use an absolute path
+# outside the repository, for example "D:/typeracer-data".
+# This folder is never served over HTTP.
+data_dir = "data"
+
+# Largest accepted upload for one round (audio + logs), in megabytes.
+# Keep deploy/Caddyfile's request_body max_size in step with this.
+max_upload_mb = 64
+
+# Longest accepted recording, in seconds.
+max_round_seconds = 600
+
+# Set to true only when a reverse proxy you control (Caddy) is in front, so
+# the failed-invite rate limiter can use X-Forwarded-For. Addresses are kept
+# in memory only and never written to disk.
+trust_proxy_headers = false
+
+# Serve the frontend/ folder from this process (same origin as the API).
+serve_frontend = true
+
+# Only for development with the frontend served separately, for example
+# ["http://localhost:5500"]. Leave empty in production.
+dev_cors_origins = []
+
+# One [[invite]] block per code. Share the site as
+#     https://your-domain/?invite=THE-CODE
+# The label (not the code) is written to each stored round's manifest.
+[[invite]]
+code = "CHANGE-ME-BEFORE-SHARING"
+label = "friends"
+
+# Text shown in the consent dialog. Fill in every REPLACE before sharing the
+# site; the page shows a warning banner while any REPLACE text remains.
+[consent]
+operator = "REPLACE: who runs this study (for example: two students at ...)"
+contact = "REPLACE: how participants can reach you (for example: the group chat or an email address)"
+access_statement = "Only the project members listed above can access the recordings and logs. They are stored on a private computer and are not published."
+use_statement = "The recordings are used only to research recognising keyboard keys from their sound."
+deletion_statement = "To have your data deleted, send your participant ID (shown below and at the end of the session) to the contact above. We delete all rounds for that ID."

@@ -1,0 +1,19 @@
+# Python environment and caches
+/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Runtime data: recordings, logs, staging. Never commit participant data.
+# (Anchored with a leading slash: frontend/data/ holds the editable banks and must be committed.)
+/data/
+/exports/
+
+# Real server configuration (contains invite codes). Commit only the example.
+/config/server.toml
+
+# Test artefacts
+/tests/e2e/_artifacts/
+
+# Wrapper logs written on the server by the scheduled tasks
+/deploy/windows/*.log

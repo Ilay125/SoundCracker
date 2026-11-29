@@ -1,0 +1,1120 @@
+{
+  "$defs": {
+    "Audio": {
+      "additionalProperties": false,
+      "properties": {
+        "container": {
+          "const": "wav",
+          "title": "Container",
+          "type": "string"
+        },
+        "encoding": {
+          "const": "pcm_f32le",
+          "title": "Encoding",
+          "type": "string"
+        },
+        "sample_rate": {
+          "maximum": 192000,
+          "minimum": 8000,
+          "title": "Sample Rate",
+          "type": "integer"
+        },
+        "channels": {
+          "const": 1,
+          "title": "Channels",
+          "type": "integer"
+        },
+        "num_samples": {
+          "exclusiveMinimum": 0,
+          "title": "Num Samples",
+          "type": "integer"
+        },
+        "duration_s": {
+          "exclusiveMinimum": 0,
+          "title": "Duration S",
+          "type": "number"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "mono_method": {
+          "maxLength": 40,
+          "title": "Mono Method",
+          "type": "string"
+        },
+        "source_channels_observed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Channels Observed"
+        },
+        "lead_in_ms": {
+          "title": "Lead In Ms",
+          "type": "number"
+        },
+        "tail_ms": {
+          "title": "Tail Ms",
+          "type": "number"
+        },
+        "requested_constraints": {
+          "additionalProperties": true,
+          "title": "Requested Constraints",
+          "type": "object"
+        },
+        "track_settings": {
+          "additionalProperties": true,
+          "description": "MediaStreamTrack.getSettings() without device identifiers",
+          "title": "Track Settings",
+          "type": "object"
+        },
+        "context": {
+          "$ref": "#/$defs/AudioContextInfo"
+        },
+        "recording_start_frame": {
+          "description": "AudioContext frame of sample 0 of audio.wav",
+          "minimum": 0,
+          "title": "Recording Start Frame",
+          "type": "integer"
+        },
+        "recording_end_frame": {
+          "description": "AudioContext frame just past the last sample",
+          "minimum": 0,
+          "title": "Recording End Frame",
+          "type": "integer"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/Segment"
+          },
+          "maxItems": 10000,
+          "title": "Segments",
+          "type": "array"
+        },
+        "gaps": {
+          "items": {
+            "$ref": "#/$defs/Gap"
+          },
+          "maxItems": 10000,
+          "title": "Gaps",
+          "type": "array"
+        },
+        "silent_runs": {
+          "items": {
+            "$ref": "#/$defs/SilentRun"
+          },
+          "maxItems": 10000,
+          "title": "Silent Runs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "container",
+        "encoding",
+        "sample_rate",
+        "channels",
+        "num_samples",
+        "duration_s",
+        "mono_method",
+        "lead_in_ms",
+        "tail_ms",
+        "requested_constraints",
+        "track_settings",
+        "context",
+        "recording_start_frame",
+        "recording_end_frame",
+        "segments",
+        "gaps",
+        "silent_runs"
+      ],
+      "title": "Audio",
+      "type": "object"
+    },
+    "AudioContextInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "sample_rate": {
+          "title": "Sample Rate",
+          "type": "number"
+        },
+        "base_latency_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Base Latency S"
+        },
+        "output_latency_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Latency S"
+        },
+        "state": {
+          "anyOf": [
+            {
+              "maxLength": 20,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "State"
+        }
+      },
+      "required": [
+        "sample_rate"
+      ],
+      "title": "AudioContextInfo",
+      "type": "object"
+    },
+    "Choice": {
+      "additionalProperties": false,
+      "description": "A selected option: the stable id from the product bank plus the label shown.",
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_.-]{1,120}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 200,
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "title": "Choice",
+      "type": "object"
+    },
+    "Client": {
+      "additionalProperties": false,
+      "properties": {
+        "user_agent": {
+          "maxLength": 600,
+          "title": "User Agent",
+          "type": "string"
+        },
+        "platform": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Platform"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Language"
+        }
+      },
+      "required": [
+        "user_agent"
+      ],
+      "title": "Client",
+      "type": "object"
+    },
+    "Clock": {
+      "additionalProperties": false,
+      "description": "Everything needed to audit or recompute the event-time to sample mapping.",
+      "properties": {
+        "method": {
+          "maxLength": 60,
+          "title": "Method",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 600,
+          "title": "Description",
+          "type": "string"
+        },
+        "latency_correction_s": {
+          "description": "Correction included in est_sample_offset; 0 = none",
+          "title": "Latency Correction S",
+          "type": "number"
+        },
+        "fit": {
+          "$ref": "#/$defs/ClockFit"
+        },
+        "anchor_columns": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Anchor Columns",
+          "type": "array"
+        },
+        "anchors": {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "maxItems": 60000,
+          "title": "Anchors",
+          "type": "array"
+        },
+        "reported_latency": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": "Values the browser reported; stored for reference, not applied",
+          "title": "Reported Latency",
+          "type": "object"
+        }
+      },
+      "required": [
+        "method",
+        "description",
+        "latency_correction_s",
+        "fit",
+        "anchor_columns",
+        "anchors",
+        "reported_latency"
+      ],
+      "title": "Clock",
+      "type": "object"
+    },
+    "ClockFit": {
+      "additionalProperties": false,
+      "description": "context_frame(t) = frames_at_t_ref + frames_per_ms * (t - t_ref_ms).",
+      "properties": {
+        "t_ref_ms": {
+          "title": "T Ref Ms",
+          "type": "number"
+        },
+        "frames_at_t_ref": {
+          "title": "Frames At T Ref",
+          "type": "number"
+        },
+        "frames_per_ms": {
+          "title": "Frames Per Ms",
+          "type": "number"
+        },
+        "nominal_frames_per_ms": {
+          "title": "Nominal Frames Per Ms",
+          "type": "number"
+        },
+        "fitted_frames_per_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fitted Frames Per Ms"
+        },
+        "slope_source": {
+          "enum": [
+            "fit",
+            "nominal"
+          ],
+          "title": "Slope Source",
+          "type": "string"
+        },
+        "n_anchors": {
+          "minimum": 1,
+          "title": "N Anchors",
+          "type": "integer"
+        },
+        "envelope_quantile": {
+          "title": "Envelope Quantile",
+          "type": "number"
+        },
+        "residual_rms_ms": {
+          "title": "Residual Rms Ms",
+          "type": "number"
+        },
+        "residual_min_ms": {
+          "title": "Residual Min Ms",
+          "type": "number"
+        },
+        "residual_max_ms": {
+          "title": "Residual Max Ms",
+          "type": "number"
+        },
+        "steps": {
+          "description": "Audio-clock steps found; the line ignores them",
+          "items": {
+            "$ref": "#/$defs/ClockStep"
+          },
+          "maxItems": 1000,
+          "title": "Steps",
+          "type": "array"
+        },
+        "reference_start_ms": {
+          "description": "Start of the segment the line is anchored on",
+          "title": "Reference Start Ms",
+          "type": "number"
+        },
+        "reference_end_ms": {
+          "title": "Reference End Ms",
+          "type": "number"
+        }
+      },
+      "required": [
+        "t_ref_ms",
+        "frames_at_t_ref",
+        "frames_per_ms",
+        "nominal_frames_per_ms",
+        "fitted_frames_per_ms",
+        "slope_source",
+        "n_anchors",
+        "envelope_quantile",
+        "residual_rms_ms",
+        "residual_min_ms",
+        "residual_max_ms",
+        "steps",
+        "reference_start_ms",
+        "reference_end_ms"
+      ],
+      "title": "ClockFit",
+      "type": "object"
+    },
+    "ClockStep": {
+      "additionalProperties": false,
+      "description": "A jump of the audio clock against the page clock during the round.",
+      "properties": {
+        "time_ms": {
+          "title": "Time Ms",
+          "type": "number"
+        },
+        "frames": {
+          "description": "Size of the jump in frames; positive = audio clock moved ahead",
+          "title": "Frames",
+          "type": "number"
+        }
+      },
+      "required": [
+        "time_ms",
+        "frames"
+      ],
+      "title": "ClockStep",
+      "type": "object"
+    },
+    "Gap": {
+      "additionalProperties": false,
+      "description": "A run of frames the browser did not deliver; zero-filled in audio.wav at its true position.",
+      "properties": {
+        "file_start": {
+          "minimum": 0,
+          "title": "File Start",
+          "type": "integer"
+        },
+        "context_frame_start": {
+          "minimum": 0,
+          "title": "Context Frame Start",
+          "type": "integer"
+        },
+        "length": {
+          "exclusiveMinimum": 0,
+          "title": "Length",
+          "type": "integer"
+        },
+        "reason": {
+          "enum": [
+            "missing_frames",
+            "no_input"
+          ],
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file_start",
+        "context_frame_start",
+        "length",
+        "reason"
+      ],
+      "title": "Gap",
+      "type": "object"
+    },
+    "Hardware": {
+      "additionalProperties": false,
+      "description": "Optional, self-reported. All fields may be null when the form is skipped.",
+      "properties": {
+        "form_skipped": {
+          "title": "Form Skipped",
+          "type": "boolean"
+        },
+        "keyboard_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "external",
+                "builtin",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Keyboard Type"
+        },
+        "brand": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Choice"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "External brand or laptop manufacturer"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Choice"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Product line/model or laptop family"
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Choice"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Exact variant or laptop model"
+        },
+        "product_free_text": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product Free Text"
+        },
+        "layout": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Choice"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "microphone_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "external",
+                "builtin",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Microphone Type"
+        },
+        "product_bank_version": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product Bank Version"
+        },
+        "browser_layout_probe": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "navigator.keyboard.getLayoutMap() for a few codes, when the browser offers it",
+          "title": "Browser Layout Probe"
+        }
+      },
+      "required": [
+        "form_skipped"
+      ],
+      "title": "Hardware",
+      "type": "object"
+    },
+    "Passage": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_.-]{1,120}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kind"
+        },
+        "text": {
+          "description": "Exact text shown to the participant",
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "bank_version": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bank Version"
+        },
+        "charset_id": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Charset Id"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "Passage",
+      "type": "object"
+    },
+    "Quality": {
+      "additionalProperties": false,
+      "properties": {
+        "warnings": {
+          "items": {
+            "$ref": "#/$defs/QualityWarning"
+          },
+          "maxItems": 50,
+          "title": "Warnings",
+          "type": "array"
+        },
+        "metrics": {
+          "additionalProperties": true,
+          "title": "Metrics",
+          "type": "object"
+        },
+        "detector_versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Detector Versions",
+          "type": "object"
+        }
+      },
+      "required": [
+        "warnings",
+        "metrics",
+        "detector_versions"
+      ],
+      "title": "Quality",
+      "type": "object"
+    },
+    "QualityWarning": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "maxLength": 40,
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 400,
+          "title": "Message",
+          "type": "string"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "QualityWarning",
+      "type": "object"
+    },
+    "Segment": {
+      "additionalProperties": false,
+      "description": "A run of real captured samples. file_start is the 0-based sample index in audio.wav.",
+      "properties": {
+        "file_start": {
+          "minimum": 0,
+          "title": "File Start",
+          "type": "integer"
+        },
+        "context_frame_start": {
+          "minimum": 0,
+          "title": "Context Frame Start",
+          "type": "integer"
+        },
+        "length": {
+          "exclusiveMinimum": 0,
+          "title": "Length",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file_start",
+        "context_frame_start",
+        "length"
+      ],
+      "title": "Segment",
+      "type": "object"
+    },
+    "SilentRun": {
+      "additionalProperties": false,
+      "description": "A run of exactly-zero samples outside the known gaps: filler inserted by the capture\npipeline when it ran dry. The frame counter does not jump, so audio after the run is\nlater in the file, by the run's length, than it would otherwise have been.",
+      "properties": {
+        "file_start": {
+          "minimum": 0,
+          "title": "File Start",
+          "type": "integer"
+        },
+        "length": {
+          "exclusiveMinimum": 0,
+          "title": "Length",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file_start",
+        "length"
+      ],
+      "title": "SilentRun",
+      "type": "object"
+    },
+    "Stats": {
+      "additionalProperties": false,
+      "properties": {
+        "passage_length": {
+          "minimum": 0,
+          "title": "Passage Length",
+          "type": "integer"
+        },
+        "chars_completed": {
+          "minimum": 0,
+          "title": "Chars Completed",
+          "type": "integer"
+        },
+        "typing_duration_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Typing Duration Ms"
+        },
+        "n_keydown": {
+          "minimum": 0,
+          "title": "N Keydown",
+          "type": "integer"
+        },
+        "n_keyup": {
+          "minimum": 0,
+          "title": "N Keyup",
+          "type": "integer"
+        },
+        "n_match": {
+          "minimum": 0,
+          "title": "N Match",
+          "type": "integer"
+        },
+        "n_typo": {
+          "minimum": 0,
+          "title": "N Typo",
+          "type": "integer"
+        },
+        "n_edit": {
+          "minimum": 0,
+          "title": "N Edit",
+          "type": "integer"
+        },
+        "n_rejected": {
+          "minimum": 0,
+          "title": "N Rejected",
+          "type": "integer"
+        },
+        "n_flagged_intervals": {
+          "minimum": 0,
+          "title": "N Flagged Intervals",
+          "type": "integer"
+        },
+        "wpm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Wpm"
+        },
+        "accuracy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Accuracy"
+        }
+      },
+      "required": [
+        "passage_length",
+        "chars_completed",
+        "typing_duration_ms",
+        "n_keydown",
+        "n_keyup",
+        "n_match",
+        "n_typo",
+        "n_edit",
+        "n_rejected",
+        "n_flagged_intervals",
+        "wpm",
+        "accuracy"
+      ],
+      "title": "Stats",
+      "type": "object"
+    },
+    "Timing": {
+      "additionalProperties": false,
+      "description": "All *_ms values are on the performance.now() timeline of the page.",
+      "properties": {
+        "clock": {
+          "const": "performance.now",
+          "title": "Clock",
+          "type": "string"
+        },
+        "performance_time_origin_ms": {
+          "description": "performance.timeOrigin (Unix ms)",
+          "title": "Performance Time Origin Ms",
+          "type": "number"
+        },
+        "wall_clock_start_iso": {
+          "description": "Client wall clock at round start; informational",
+          "maxLength": 40,
+          "title": "Wall Clock Start Iso",
+          "type": "string"
+        },
+        "event_time_source": {
+          "description": "Which raw timestamp est_sample_offset was computed from",
+          "enum": [
+            "event.timeStamp",
+            "handler"
+          ],
+          "title": "Event Time Source",
+          "type": "string"
+        },
+        "round_start_ms": {
+          "title": "Round Start Ms",
+          "type": "number"
+        },
+        "recording_start_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Estimated from the clock mapping",
+          "title": "Recording Start Ms"
+        },
+        "typing_enabled_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Typing Enabled Ms"
+        },
+        "passage_completed_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Passage Completed Ms"
+        },
+        "recording_end_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Estimated from the clock mapping",
+          "title": "Recording End Ms"
+        },
+        "round_end_ms": {
+          "title": "Round End Ms",
+          "type": "number"
+        }
+      },
+      "required": [
+        "clock",
+        "performance_time_origin_ms",
+        "wall_clock_start_iso",
+        "event_time_source",
+        "round_start_ms",
+        "recording_start_ms",
+        "typing_enabled_ms",
+        "passage_completed_ms",
+        "recording_end_ms",
+        "round_end_ms"
+      ],
+      "title": "Timing",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "app_version": {
+      "maxLength": 40,
+      "title": "App Version",
+      "type": "string"
+    },
+    "participant_id": {
+      "pattern": "^P-[2-9A-HJ-NP-Z]{10}$",
+      "title": "Participant Id",
+      "type": "string"
+    },
+    "session_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Session Id",
+      "type": "string"
+    },
+    "round_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Round Id",
+      "type": "string"
+    },
+    "round_index": {
+      "description": "0-based count of rounds started in this session",
+      "minimum": 0,
+      "title": "Round Index",
+      "type": "integer"
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "interrupted"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "interruption_reason": {
+      "anyOf": [
+        {
+          "maxLength": 60,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Interruption Reason"
+    },
+    "retry_of": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Retry Of"
+    },
+    "passage": {
+      "$ref": "#/$defs/Passage"
+    },
+    "hardware": {
+      "$ref": "#/$defs/Hardware"
+    },
+    "client": {
+      "$ref": "#/$defs/Client"
+    },
+    "timing": {
+      "$ref": "#/$defs/Timing"
+    },
+    "audio": {
+      "$ref": "#/$defs/Audio"
+    },
+    "clock": {
+      "$ref": "#/$defs/Clock"
+    },
+    "quality": {
+      "$ref": "#/$defs/Quality"
+    },
+    "stats": {
+      "$ref": "#/$defs/Stats"
+    }
+  },
+  "required": [
+    "schema_version",
+    "app_version",
+    "participant_id",
+    "session_id",
+    "round_id",
+    "round_index",
+    "status",
+    "passage",
+    "hardware",
+    "client",
+    "timing",
+    "audio",
+    "clock",
+    "quality",
+    "stats"
+  ],
+  "title": "Metadata",
+  "type": "object"
+}

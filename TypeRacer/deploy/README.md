@@ -19,14 +19,15 @@ participant's browser  --HTTPS 443-->  Caddy  --HTTP-->  backend on 127.0.0.1:80
 
 1. Install **Python 3.14** (python.org installer, tick "Add python.exe to PATH").
 2. Copy this `TypeRacer` folder to the computer, for example `C:\TypeRacer`.
-3. In PowerShell, in that folder:
+3. Open a Command Prompt (cmd) in that folder and run:
 
-   ```powershell
-   .\setup.ps1
-   .\typeracer.ps1 init-config
+   ```bat
+   setup
+   typeracer init-config
    ```
 
-   If PowerShell refuses to run scripts: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+   `setup` creates `.venv` and installs the packages with pip. `init-config` creates
+   `config\server.toml` and prints the invite code. All commands in this guide are for cmd.
 
 4. Edit `config\server.toml`:
    - `data_dir`: an absolute path with enough space, outside this folder, for example
@@ -34,7 +35,7 @@ participant's browser  --HTTPS 443-->  Caddy  --HTTP-->  backend on 127.0.0.1:80
    - `trust_proxy_headers = true`, because Caddy is in front.
    - `[consent]`: replace every `REPLACE` text. Participants read this before agreeing.
    - `[[invite]]`: keep the generated code, or add one block per group of friends.
-5. Test on the machine itself: `.\typeracer.ps1 serve`, open `http://localhost:8000/debug.html`,
+5. Test on the machine itself: `typeracer serve`, open `http://localhost:8000/debug.html`,
    then stop it with Ctrl+C.
 
 ## 2. Give the computer a name on the internet
@@ -57,16 +58,19 @@ participant's browser  --HTTPS 443-->  Caddy  --HTTP-->  backend on 127.0.0.1:80
 
 ## 4. Start everything at boot
 
-From an **elevated** PowerShell:
+Open a Command Prompt with **Run as administrator**, go to the `TypeRacer` folder, and run:
 
-```powershell
-.\deploy\windows\install_tasks.ps1
+```bat
+deploy\windows\install_tasks.cmd
 ```
 
 It registers two scheduled tasks ("TypeRacer Backend" and "TypeRacer Caddy") that start at
-boot and restart themselves, and opens Windows Firewall for inbound 80 and 443.
-`.\deploy\windows\install_tasks.ps1 -Uninstall` removes the tasks and the firewall rule and
-leaves data and configuration alone.
+boot and restart themselves, and opens Windows Firewall for inbound TCP 80 and 443. The tasks
+run `deploy\windows\start_backend.cmd` and `start_caddy.cmd`.
+
+- Check them: `schtasks /Query /TN "TypeRacer Backend"` and `schtasks /Query /TN "TypeRacer Caddy"`.
+- Remove everything: `deploy\windows\install_tasks.cmd uninstall`. Data and configuration stay.
+- See what would be registered without changing anything: `deploy\windows\install_tasks.cmd check`.
 
 Also set the computer to never sleep (Settings, System, Power), and reboot once to confirm
 both tasks come back.
@@ -78,23 +82,23 @@ From a phone on mobile data, or any other network:
 1. `https://<your name>/api/health` shows `"status":"ok"` and `"storage_writable":true`.
 2. `https://<your name>/debug.html`: section 1 is all OK, and the microphone test in section 3 works.
 3. `https://<your name>/?invite=<code>`: do one round and submit it. On the server,
-   `.\typeracer.ps1 list` shows it.
+   `typeracer list` shows it.
 4. `http://<your name>:8000/` must **not** load.
 
 ## Day to day
 
 | Task | How |
 |---|---|
-| See what came in | `.\typeracer.ps1 list`, `.\typeracer.ps1 coverage` |
-| Export the dataset | `.\typeracer.ps1 export --zip` writes `exports\dataset-<time>\` and a zip |
-| Delete someone's data | `.\typeracer.ps1 delete --participant P-XXXXXXXXXX` |
-| Check stored files | `.\typeracer.ps1 verify-storage` |
+| See what came in | `typeracer list`, `typeracer coverage` |
+| Export the dataset | `typeracer export --zip` writes `exports\dataset-<time>\` and a zip |
+| Delete someone's data | `typeracer delete --participant P-XXXXXXXXXX` |
+| Check stored files | `typeracer verify-storage` |
 | Backend log | `<data_dir>\logs\backend.log` |
 | Upload and deletion history | `<data_dir>\logs\audit.log` |
 | Task wrapper logs | `deploy\windows\service.log`, `deploy\windows\caddy.log` |
-| Restart the backend | `Stop-ScheduledTask "TypeRacer Backend"; Start-ScheduledTask "TypeRacer Backend"`. If port 8000 stays busy afterwards, end the leftover `python.exe` in Task Manager and start the task again. |
+| Restart the backend | `deploy\windows\restart_backend.cmd` from an administrator Command Prompt. It stops the task, ends whatever still listens on port 8000, and starts the task again. |
 | Back up | Copy the whole `data_dir` while idle. Each round folder is self-contained. |
-| Update the app | Replace the `frontend`, `backend`, `tools` folders, run `.\setup.ps1`, restart the backend task. `config\server.toml` and `data_dir` stay as they are. |
+| Update the app | Replace the `frontend`, `backend`, `tools` folders, run `setup`, restart the backend task. `config\server.toml` and `data_dir` stay as they are. |
 
 Invite codes are read at startup, so restart the backend after editing them. To stop
 collecting, remove the invite codes or run the uninstall command.

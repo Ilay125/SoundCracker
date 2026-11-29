@@ -8,13 +8,18 @@ recording, what was measured so far, and what the numbers mean.
 
 You need a physical keyboard, a microphone, and a quiet room.
 
-1. Start the server (`.\typeracer.ps1 serve`) and open the site in Chrome or Edge.
+1. Start the server (`typeracer serve`) and open the site in Chrome or Edge.
 2. Type one or more rounds normally and submit them.
-3. Run the tool on a stored round:
+3. In a Command Prompt in the `TypeRacer` folder, run the tool on the most recent round:
 
-   ```powershell
-   .\.venv\Scripts\python tools\verify_sync.py --latest --keyup --out data\sync_reports\latest.html
-   .\.venv\Scripts\python tools\verify_sync.py data\rounds\<participant>\<session>\<round> --out report.html
+   ```bat
+   .venv\Scripts\python tools\verify_sync.py --latest --keyup --out data\sync_reports\latest.html
+   ```
+
+   Or on a specific one, giving its folder (`typeracer list` shows the IDs):
+
+   ```bat
+   .venv\Scripts\python tools\verify_sync.py data\rounds\PARTICIPANT\SESSION\ROUND --out report.html
    ```
 
 4. Read the printed summary, and open the HTML report to look at the first and last seconds

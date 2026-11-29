@@ -73,7 +73,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     if not path.exists():
         raise ConfigError(
             f"No server configuration at {path}.\n"
-            "Create one with:  python -m typeracer_backend init-config\n"
+            "Create one with:  typeracer init-config\n"
             f"(or copy {EXAMPLE_CONFIG_PATH.name} to server.toml and edit it).")
     with open(path, "rb") as fh:
         raw: Dict[str, Any] = tomllib.load(fh)

@@ -16,10 +16,11 @@ export class UploadQueue {
   }
 
   /** Hand over a finished round result; uploading starts immediately. */
-  submit(result, label) {
+  submit(result, label, nickname = null) {
     const item = {
       roundId: result.roundId,
       label,
+      nickname,
       passageId: result.passage.id,
       roundStatus: result.status,
       status: 'uploading',     // uploading | uploaded | failed | rejected
@@ -44,7 +45,7 @@ export class UploadQueue {
     item.attempts += 1;
     this.onChange();
     try {
-      item.response = await this.api.uploadRound(item.roundId, item.blobs);
+      item.response = await this.api.uploadRound(item.roundId, item.blobs, item.nickname);
       item.status = 'uploaded';
       item.blobs = null;   // the server has it; free the memory
     } catch (err) {

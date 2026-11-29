@@ -273,3 +273,59 @@ def test_hardware_form_dependent_dropdowns_and_stored_ids(page, server):
     assert hw["product_bank_version"]
     # the passage shown did not depend on the hardware answers
     assert server.stored()[0]["metadata"]["passage"]["id"] == "t0001"
+
+
+def test_optional_nickname_is_kept_apart_from_the_recording(page, server):
+    import json
+
+    use_test_bank(page)
+    to_hardware(page, server.url)
+    consent = page.content()      # the consent dialog is closed by now; read its text from the page
+    assert "optional nickname" in consent and "not part of the dataset" in consent
+
+    # given, then the hardware questions are skipped: the nickname is still saved
+    page.fill("#nickname-input", "  Quentin   Tester ")
+    page.click("#hw-skip")
+    wait_screen(page, "ready")
+    assert page.evaluate("window.__typeracer.state.nickname") == "Quentin Tester"
+    assert page.evaluate("window.__typeracer.state.hardware.form_skipped") is True
+
+    play_round(page)
+    submit_round(page)
+    wait_uploaded(page, 1)
+
+    stored = server.stored()[0]
+    entries = json.loads((server.storage.data_dir / "nicknames.json").read_text(encoding="utf-8"))["entries"]
+    assert [(e["nickname"], e["participant_id"]) for e in entries] == \
+        [("Quentin Tester", stored["metadata"]["participant_id"])]
+    for name in ("metadata.json", "events.json", "COMPLETE.json"):
+        assert "Quentin" not in (stored["dir"] / name).read_text(encoding="utf-8"), name
+    assert "Quentin" not in (server.storage.logs_dir / "audit.log").read_text(encoding="utf-8")
+
+    page.click("#end-session")
+    wait_screen(page, "finished")
+    assert page.inner_text("#finished-nick") == "Quentin Tester"
+    assert "nickname or your participant ID" in page.inner_text("#finished-keep")
+
+    # next visit in the same browser: prefilled, and it can be cleared
+    page.reload()
+    agree_to_consent(page)
+    page.click("#mic-allow")
+    wait_screen(page, "hardware")
+    assert page.input_value("#nickname-input") == "Quentin Tester"
+    page.fill("#nickname-input", "")
+    page.click("#hw-skip")
+    wait_screen(page, "ready")
+    assert page.evaluate("window.__typeracer.state.nickname") == ""
+    page.click("#end-session")
+    wait_screen(page, "finished")
+    assert page.is_hidden("#finished-nick")
+
+
+def test_no_nickname_field_is_sent_when_none_was_given(page, server):
+    use_test_bank(page)
+    to_ready(page, server.url)
+    play_round(page)
+    submit_round(page)
+    wait_uploaded(page, 1)
+    assert not (server.storage.data_dir / "nicknames.json").exists()

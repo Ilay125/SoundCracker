@@ -91,13 +91,14 @@ From a phone on mobile data, or any other network:
 |---|---|
 | See what came in | `typeracer list`, `typeracer coverage` |
 | Export the dataset | `typeracer export --zip` writes `exports\dataset-<time>\` and a zip |
-| Delete someone's data | `typeracer delete --participant P-XXXXXXXXXX` |
+| Delete someone's data | `typeracer delete --participant P-XXXXXXXXXX`, or `typeracer delete --nickname NICKNAME` if they gave one |
+| Find someone by nickname | `typeracer nicknames` lists them all; `typeracer nicknames NICKNAME` looks one up |
 | Check stored files | `typeracer verify-storage` |
 | Backend log | `<data_dir>\logs\backend.log` |
 | Upload and deletion history | `<data_dir>\logs\audit.log` |
 | Task wrapper logs | `deploy\windows\service.log`, `deploy\windows\caddy.log` |
 | Restart the backend | `deploy\windows\restart_backend.cmd` from an administrator Command Prompt. It stops the task, ends whatever still listens on port 8000, and starts the task again. |
-| Back up | Copy the whole `data_dir` while idle. Each round folder is self-contained. |
+| Back up | Copy the whole `data_dir` while idle. Each round folder is self-contained. `nicknames.json` in it is private: keep it with the backup, not with any dataset you share. |
 | Update the app | Replace the `frontend`, `backend`, `tools` folders, run `setup`, restart the backend task. `config\server.toml` and `data_dir` stay as they are. |
 
 Invite codes are read at startup, so restart the backend after editing them. To stop

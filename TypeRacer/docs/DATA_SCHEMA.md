@@ -106,7 +106,7 @@ positions are exact (0 and the file length) and their times are derived from the
 
 | Block | Content |
 |---|---|
-| ids | `participant_id` (random, per browser), `session_id`, `round_id`, `round_index`, `schema_version`, `app_version`. |
+| ids | `participant_id` (random, per browser), `session_id`, `round_id`, `round_index`, `schema_version`, `app_version`. The optional nickname a participant may give is **not** here or anywhere else in a round: it is kept in the operator-only file `nicknames.json` and is not exported. |
 | `status` | `completed`, or `interrupted` with `interruption_reason` (a partial round the participant chose to submit). |
 | `retry_of` | Round ID of the previous attempt at the same passage in this session. That attempt was not necessarily uploaded. |
 | `passage` | `id`, `kind`, the exact `text` shown, `bank_version`, `charset_id`. |

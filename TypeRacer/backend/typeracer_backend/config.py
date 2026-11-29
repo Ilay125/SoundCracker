@@ -24,7 +24,8 @@ DEFAULT_CONSENT = {
                         "They are stored on a private computer and are not published.",
     "use_statement": "The recordings are used only to research recognising keyboard keys from their sound.",
     "deletion_statement": "To have your data deleted, send your participant ID (shown below and at the "
-                          "end of the session) to the contact above. We delete all rounds for that ID.",
+                          "end of the session), or the nickname you gave, to the contact above. "
+                          "We delete all rounds for it.",
 }
 
 

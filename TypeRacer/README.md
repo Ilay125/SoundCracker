@@ -136,8 +136,9 @@ an absolute path outside the repository on the real server).
 | `data/incoming/` | Uploads in progress. A round only appears under `rounds/` once all three files are stored and checked. Leftovers older than an hour are removed at startup. |
 | `data/logs/backend.log` | Application log (rotating). |
 | `data/logs/audit.log` | One JSON line per stored, refused or deleted round and per export. |
+| `data/nicknames.json` | Optional nicknames, mapped to participant IDs. A lookup aid for deletion requests only; it is not part of the dataset and is never exported. |
 
-Neither log contains IP addresses or invite codes. The file formats are described in
+Neither log contains IP addresses, invite codes or nicknames. The file formats are described in
 `docs/DATA_SCHEMA.md`; `docs/example_export/` holds one example round.
 
 ## Operator commands
@@ -153,6 +154,8 @@ Run on the server itself. None of this is reachable over the network.
 | `typeracer export --zip` | Pooled export into `exports\dataset-TIME\`, plus a zip. |
 | `typeracer delete --participant P-XXXXXXXXXX` | Deletes every round of one participant. |
 | `typeracer delete --session SESSION-ID` | Deletes one session. |
+| `typeracer delete --nickname NICKNAME` | Finds the participant ID or IDs behind a nickname and deletes their rounds. |
+| `typeracer nicknames` | Lists the stored nicknames with their IDs, dates and keyboards. Add a nickname to look up just that one. |
 | `typeracer verify-storage` | Re-hashes every stored file against its checksum. |
 | `typeracer schema` | Regenerates `docs\schema\*.json`. |
 | `typeracer --help` | Lists every command and option. |
@@ -162,9 +165,21 @@ the hardware answers and a hardware group), `coverage.json` and `coverage.txt` (
 then per hardware group), a snapshot of the banks, and the schema.
 
 **Deletion.** A participant sends you their participant ID (shown in the consent dialog, the
-page footer and the final screen). `delete` lists what matches, asks you to type `delete`,
-removes the folders and writes an audit line. Exports made earlier still contain the data;
-remove or re-create them too.
+page footer and the final screen) or the nickname they gave. `delete` lists what matches, asks
+you to type `delete`, removes the folders and writes an audit line. Exports made earlier still
+contain the data; remove or re-create them too.
+
+**Nicknames.** A participant can give an optional nickname so they do not have to remember an
+ID. It is not their identifier: rounds are still stored under the random participant ID, and
+the nickname is kept only in `data\nicknames.json`.
+
+- Capitals and extra spaces are ignored, so `Dan`, `dan` and ` DAN ` are the same nickname.
+- One person on two browsers has two IDs; giving the same nickname on both lists them together.
+- Two people who pick the same nickname are never merged. `typeracer delete --nickname dan`
+  then shows each ID with its dates and keyboard and asks which to delete. If someone does not
+  remember a nickname either, `typeracer list` shows when each round arrived.
+- A nickname is saved with the first round that person uploads, and removed when their last
+  round is deleted.
 
 ## Editing the banks
 
@@ -189,8 +204,8 @@ browser needs.
 2. Consent dialog. Nothing touches the microphone before "I agree".
 3. One microphone permission for the session. The stream is reused for every round and
    released on "End session" or when the page closes.
-4. Optional hardware form (keyboard, layout, microphone). It can be skipped and never changes
-   which passages are shown.
+4. Optional details: a nickname (for deletion requests only) and the hardware form (keyboard,
+   layout, microphone). Both can be skipped, and neither changes which passages are shown.
 5. Rounds. Recording starts, a 1.5 s lead-in, typing, then about 1 s of tail after the last
    key is released. A red indicator shows the whole time. "Stop and discard" is always there.
 6. Review: summary, warnings, playback. **Submit** uploads that round at once. **Redo** and
@@ -236,6 +251,9 @@ through the Windows always-on computer: Caddy on ports 80 and 443 in front of th
 - Stored per round: audio, key log, optional hardware answers, browser user-agent, audio
   settings, a random participant ID, session and round IDs. No names, emails, device IDs or
   microphone labels.
+- The optional nickname is personal information. It is stored only in `data\nicknames.json`,
+  never in a round, a log or an export. Treat that file as private and do not share it with
+  the dataset.
 - IP addresses are not written to the dataset, the logs, or (with the supplied Caddyfile) a
   proxy log. The failed-invite limiter keeps them in memory only.
 - The recording contains whatever the microphone heard during a round. The on-device voice

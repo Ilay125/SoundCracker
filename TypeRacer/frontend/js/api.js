@@ -62,11 +62,14 @@ export class Api {
 
   // Uploads one round. The same roundId and bytes can be sent again safely:
   // the server answers "already_stored" instead of creating a duplicate.
-  async uploadRound(roundId, { audio, events, metadata }) {
+  // `nickname` is optional and travels beside the round, not inside it: the server keeps
+  // it in a separate lookup file for deletion requests.
+  async uploadRound(roundId, { audio, events, metadata }, nickname = null) {
     const form = new FormData();
     form.append('metadata', metadata, 'metadata.json');
     form.append('events', events, 'events.json');
     form.append('audio', audio, 'audio.wav');
+    if (nickname) form.append('nickname', nickname);
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), TIMING.uploadTimeoutMs);
     let response;

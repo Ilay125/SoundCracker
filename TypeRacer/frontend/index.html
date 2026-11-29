@@ -73,10 +73,19 @@
     </section>
 
     <section data-screen="hardware" class="card" hidden>
-      <h1>Your keyboard and microphone <span class="optional">optional</span></h1>
-      <p>These details help us compare devices. They never change what you are asked to type.
-        Answer what you know, or skip the whole form.</p>
+      <h1>A few optional details</h1>
       <form id="hw-form" autocomplete="off">
+        <div class="field">
+          <label for="nickname-input">Nickname <span class="optional">optional</span></label>
+          <input id="nickname-input" type="text" maxlength="40" autocomplete="off" spellcheck="false"
+            placeholder="A name we would recognise you by">
+          <p class="small">Only used to find your recordings if you ask us to delete them, so you do
+            not have to remember an ID. It is kept apart from the recordings and is not part of the
+            dataset. It is saved whether or not you answer the questions below.</p>
+        </div>
+        <h2>Your keyboard and microphone <span class="optional">optional</span></h2>
+        <p>These details help us compare devices. They never change what you are asked to type.
+          Answer what you know, or skip these questions.</p>
         <fieldset>
           <legend>Which keyboard will you type on?</legend>
           <label class="radio"><input type="radio" name="kbtype" value="external"> An external keyboard (USB or wireless)</label>
@@ -103,7 +112,7 @@
         </fieldset>
         <div class="actions">
           <button type="submit" id="hw-continue" class="primary">Continue</button>
-          <button type="button" id="hw-skip">Skip this form</button>
+          <button type="button" id="hw-skip">Skip these questions</button>
         </div>
       </form>
     </section>
@@ -190,10 +199,11 @@
       <p>The microphone has been released.</p>
       <ul id="finished-rounds" class="rounds"></ul>
       <h2>Your IDs</h2>
-      <p>Keep your participant ID if you may want your data deleted later.</p>
+      <p id="finished-keep">Keep your participant ID if you may want your data deleted later.</p>
       <dl class="stats">
         <dt>Participant ID</dt><dd><code id="finished-pid"></code></dd>
         <dt>Session ID</dt><dd><code id="finished-sid"></code></dd>
+        <dt id="finished-nick-label" hidden>Nickname</dt><dd id="finished-nick" hidden></dd>
       </dl>
       <p id="finished-deletion"></p>
       <button type="button" id="finished-new">Start a new session</button>
@@ -221,7 +231,10 @@
             which character it produced, and precise timing.</li>
           <li>The <strong>keyboard and microphone details</strong> you choose to give (optional).</li>
           <li><strong>Technical details</strong>: browser and operating system version, audio
-            settings, and a random participant ID. No name, no email address, no account.</li>
+            settings, and a random participant ID. No email address and no account.</li>
+          <li>An <strong>optional nickname</strong>, only if you choose to give one. It is used only
+            to find your recordings if you ask for deletion. It is stored apart from the recordings
+            and is not part of the dataset.</li>
         </ul>
 
         <h2>When capture is active</h2>
@@ -240,6 +253,7 @@
 
         <h2>How to request deletion</h2>
         <p id="consent-deletion"></p>
+        <p>If you give a nickname on the next page, you can send that instead of the ID.</p>
         <p>Contact: <span id="consent-contact"></span></p>
         <p>Your participant ID: <code id="consent-pid"></code>
           <button type="button" id="consent-copy-pid" class="link">Copy</button></p>

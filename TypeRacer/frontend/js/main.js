@@ -24,6 +24,7 @@ const state = {
   serverConfig: null,
   productBank: null,
   layoutProbe: null,
+  nickname: '',         // optional; a lookup aid for deletion requests only
   hardware: null,
   consented: false,
   roundsStarted: 0,
@@ -245,13 +246,27 @@ $('mic-reconnect').addEventListener('click', async () => {
 
 // ------------------------------------------------------------------ hardware --
 
+const NICKNAME_KEY = 'typeracer.nickname';
+
+// The nickname is saved whether the hardware questions are answered or skipped.
+function readNickname() {
+  const value = $('nickname-input').value.replace(/\s+/g, ' ').trim().slice(0, 40);
+  try {
+    if (value) window.localStorage.setItem(NICKNAME_KEY, value);
+    else window.localStorage.removeItem(NICKNAME_KEY);
+  } catch { /* storage blocked */ }
+  return value;
+}
+
 $('hw-form').addEventListener('submit', (e) => {
   e.preventDefault();
+  state.nickname = readNickname();
   state.hardware = hardwareForm.getValue(state.layoutProbe);
   hardwareForm.save();
   showReady();
 });
 $('hw-skip').addEventListener('click', () => {
+  state.nickname = readNickname();
   state.hardware = skippedHardware(state.productBank, state.layoutProbe);
   showReady();
 });
@@ -453,7 +468,7 @@ function showReview(result) {
 
 function submitResult(result) {
   releaseAudio();
-  queue.submit(result, `Round ${queue.items.length + 1}`);
+  queue.submit(result, `Round ${queue.items.length + 1}`, state.nickname || null);
   showReady('');
 }
 
@@ -543,6 +558,12 @@ async function endSession() {
   setRecording(false);
   $('finished-pid').textContent = state.participantId;
   $('finished-sid').textContent = state.sessionId;
+  $('finished-nick').textContent = state.nickname;
+  $('finished-nick').hidden = !state.nickname;
+  $('finished-nick-label').hidden = !state.nickname;
+  $('finished-keep').textContent = state.nickname
+    ? 'To have your data deleted later, send us your nickname or your participant ID.'
+    : 'Keep your participant ID if you may want your data deleted later.';
   const c = (state.serverConfig && state.serverConfig.consent) || {};
   $('finished-deletion').textContent = `${c.deletion_statement || ''} Contact: ${c.contact || ''}`;
   renderRounds();
@@ -582,6 +603,7 @@ async function boot() {
   }
   state.layoutProbe = await probeBrowserLayout();
   hardwareForm = new HardwareForm($('hw-form'), state.productBank);
+  try { $('nickname-input').value = window.localStorage.getItem(NICKNAME_KEY) || ''; } catch { /* storage blocked */ }
   fillConsent();
   if (await initInvite()) afterInvite();
 }

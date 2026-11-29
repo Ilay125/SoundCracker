@@ -23,6 +23,7 @@ from .auth import FailureLimiter, InviteAuth
 from .config import Settings, load_settings
 from .logging_setup import audit, log, setup_logging
 from .models import UUID_PATTERN, Events, Metadata
+from .nicknames import NicknameError, NicknameStore
 from .storage import RoundConflict, RoundRejected, Storage
 
 import re
@@ -77,12 +78,14 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
     mimetypes.add_type("application/json", ".json")
 
     auth = InviteAuth(settings.invites)
+    nicknames = NicknameStore(storage.data_dir)
     limiter = FailureLimiter()
 
     app = FastAPI(title="TypeRacer dataset collection", version=__version__,
                   docs_url=None, redoc_url=None, openapi_url=None)
     app.state.settings = settings
     app.state.storage = storage
+    app.state.nicknames = nicknames
 
     if settings.dev_cors_origins:
         app.add_middleware(CORSMiddleware, allow_origins=settings.dev_cors_origins,
@@ -180,6 +183,7 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
             return _error(413, "too_large",
                           f"The round is larger than {settings.max_upload_bytes // (1024 * 1024)} MB.")
 
+        nickname_raw = None
         try:
             form_cm = request.form(max_files=3, max_fields=3)
             async with form_cm as form:
@@ -190,6 +194,9 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
                                   "The upload must contain file parts named metadata, events and audio.",
                                   [f"missing or not a file: {n}" for n in missing])
                 meta_part, events_part, audio_part = parts["metadata"], parts["events"], parts["audio"]
+                # Optional plain-text field. It is a lookup aid for deletion requests and is
+                # stored apart from the round (see nicknames.py), never inside it.
+                nickname_raw = form.get("nickname")
                 if (meta_part.size or 0) > MAX_METADATA_BYTES or (events_part.size or 0) > MAX_EVENTS_BYTES:
                     return _error(413, "too_large", "The metadata or event log is unreasonably large.")
                 metadata_bytes = await meta_part.read()
@@ -233,6 +240,15 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
             return _error(500, "storage_error", "The server could not store the round. Please retry.")
 
         m = result.manifest
+        if isinstance(nickname_raw, str) and nickname_raw.strip():
+            try:
+                await run_in_threadpool(nicknames.record, m["participant_id"], nickname_raw)
+                audit("nickname_recorded", participant_id=m["participant_id"])   # never the text itself
+            except NicknameError:
+                # An unusable nickname must not cost the participant their round.
+                audit("nickname_ignored", participant_id=m["participant_id"])
+            except OSError:
+                log.exception("could not save the nickname file")
         audit("round_" + result.status, round_id=round_id, participant_id=m["participant_id"],
               session_id=m["session_id"], status=m["status"], passage_id=m["passage_id"],
               audio_bytes=m["files"]["audio.wav"]["bytes"], invite_label=m["invite_label"])

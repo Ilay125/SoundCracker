@@ -2,6 +2,7 @@
 
     python -m typeracer_backend init-config
     python -m typeracer_backend serve
+    python -m typeracer_backend status
     python -m typeracer_backend list
     python -m typeracer_backend coverage [--bank] [--by-hardware] [--json]
     python -m typeracer_backend export [--out DIR] [--zip]
@@ -258,6 +259,185 @@ def cmd_delete(args: argparse.Namespace) -> int:
     return 0
 
 
+def _ago(iso_utc: str) -> str:
+    """'3 h ago' for an ISO timestamp in UTC; empty text if it cannot be read."""
+    from datetime import timezone
+    try:
+        then = datetime.fromisoformat(iso_utc)
+    except (TypeError, ValueError):
+        return ""
+    if then.tzinfo is None:
+        then = then.replace(tzinfo=timezone.utc)
+    seconds = max(0, int((datetime.now(timezone.utc) - then).total_seconds()))
+    for size, unit in ((86400, "day"), (3600, "h"), (60, "min")):
+        if seconds >= size:
+            n = seconds // size
+            return f"{n} {unit}{'s' if unit == 'day' and n != 1 else ''} ago"
+    return "just now"
+
+
+def _local_health(host: str, port: int):
+    """Ask the backend on this computer how it is. Returns (answer or None, problem text)."""
+    import urllib.error
+    import urllib.request
+    target = "127.0.0.1" if host in ("0.0.0.0", "", "::") else host
+    try:
+        with urllib.request.urlopen(f"http://{target}:{port}/api/health", timeout=3) as r:
+            return json.loads(r.read().decode("utf-8")), ""
+    except (urllib.error.URLError, OSError, ValueError) as exc:
+        reason = str(getattr(exc, "reason", exc))
+        if "refused" in reason.lower() or "10061" in reason:
+            reason = "connection refused"
+        elif "timed out" in reason.lower():
+            reason = "no answer in 3 seconds"
+        return None, reason
+
+
+def _port_open(port: int) -> bool:
+    import socket
+    try:
+        with socket.create_connection(("127.0.0.1", port), timeout=1.5):
+            return True
+    except OSError:
+        return False
+
+
+def _task_state(name: str) -> str:
+    """State of a Windows scheduled task: 'Running', 'Ready', 'not installed', or '' elsewhere."""
+    import subprocess
+    if sys.platform != "win32":
+        return ""
+    try:
+        out = subprocess.run(["schtasks", "/Query", "/TN", name, "/FO", "LIST"],
+                             capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    if out.returncode != 0:
+        return "not installed"
+    for line in out.stdout.splitlines():
+        if line.strip().lower().startswith("status:"):
+            return line.split(":", 1)[1].strip()
+    return "installed"
+
+
+def cmd_status(args: argparse.Namespace) -> int:
+    """One screen: is it running, what has been collected, what happened lately, any problems."""
+    import shutil
+    from datetime import timezone
+    from .storage import Storage
+
+    settings = load_settings(args.config)
+    data_dir = Path(args.data_dir) if args.data_dir else settings.data_dir
+    storage = Storage(data_dir)
+    problems: List[str] = []
+    print(f"TypeRacer status, {datetime.now().strftime('%Y-%m-%d %H:%M')} (this computer's clock)")
+
+    # ---- server ----
+    print("\nSERVER")
+    health, why = _local_health(settings.host, settings.port)
+    if health:
+        print(f"  backend:        RUNNING on http://127.0.0.1:{settings.port} (version {health.get('version')})")
+        if not health.get("storage_writable"):
+            problems.append("the backend reports it cannot write to the data folder")
+    else:
+        print(f"  backend:        NOT RUNNING: nothing answers on port {settings.port} ({why})")
+        problems.append("the backend is not running; start it with: typeracer serve")
+    https_up = _port_open(443)
+    print(f"  https (443):    {'something is listening (Caddy)' if https_up else 'nothing is listening on this computer'}")
+    for name in ("TypeRacer Backend", "TypeRacer Caddy"):
+        state = _task_state(name)
+        if state:
+            print(f"  task {name + ':':<19}{state}")
+    print(f"  config file:    {settings.config_path}")
+    print(f"  invite codes:   {len(settings.invites)} ({', '.join(i.label for i in settings.invites)});"
+          " show them with: typeracer invite")
+    consent_gaps = [k for k in ("operator", "contact") if not str(settings.consent.get(k, "")).strip()]
+    if settings.consent_has_placeholders:
+        problems.append("the consent text still contains REPLACE placeholders (config file, [consent])")
+    if consent_gaps:
+        problems.append(f"the consent text has an empty {' and '.join(consent_gaps)}: participants "
+                        "cannot see who to contact for deletion")
+
+    # ---- data ----
+    rounds = list(storage.iter_rounds())
+    seconds = 0.0
+    warnings_count = 0
+    today = datetime.now(timezone.utc).date().isoformat()
+    for r in rounds:
+        try:
+            meta = r.load_metadata()
+        except (OSError, ValueError):
+            problems.append(f"round {r.round_id}: metadata.json cannot be read")
+            continue
+        seconds += float((meta.get("audio") or {}).get("duration_s") or 0)
+        warnings_count += 1 if (meta.get("quality") or {}).get("warnings") else 0
+    size = sum(f.stat().st_size for f in storage.rounds_dir.rglob("*") if f.is_file())
+    partial = sum(1 for r in rounds if r.manifest.get("status") == "interrupted")
+    print(f"\nDATA  ({storage.data_dir})")
+    print(f"  rounds:         {len(rounds)} ({len(rounds) - partial} completed, {partial} partial) from "
+          f"{len({r.participant_id for r in rounds})} participant(s) in "
+          f"{len({r.session_id for r in rounds})} session(s)")
+    print(f"  audio:          {seconds / 60:.1f} minutes, {size / 1e6:.0f} MB on disk")
+    print(f"  received today: {sum(1 for r in rounds if r.manifest.get('received_at_utc', '')[:10] == today)} "
+          "round(s) (UTC day)")
+    if rounds:
+        last = max(rounds, key=lambda r: r.manifest.get("received_at_utc", ""))
+        when = last.manifest.get("received_at_utc", "")
+        print(f"  last round:     {when[:16].replace('T', ' ')} UTC ({_ago(when)}), participant {last.participant_id}")
+    print(f"  with a quality warning: {warnings_count} round(s)")
+    print(f"  nicknames:      {len(_nickname_store(storage).entries())}")
+    leftovers = [x for x in storage.incoming_dir.iterdir() if x != storage.spool_dir]
+    print(f"  uploads in progress or abandoned: {len(leftovers)}")
+    free = shutil.disk_usage(storage.data_dir).free
+    print(f"  free disk space: {free / 1e9:.1f} GB (room for about {free / (48000 * 4 * 3600):.0f} hours of audio)")
+    if free < 2e9:
+        problems.append("less than 2 GB of free disk space")
+
+    # ---- recent activity ----
+    print("\nRECENT ACTIVITY (newest last; times in UTC)")
+    audit_path = storage.logs_dir / "audit.log"
+    events: List[dict] = []
+    if audit_path.exists():
+        with open(audit_path, "rb") as fh:
+            fh.seek(0, 2)
+            fh.seek(max(0, fh.tell() - 200_000))
+            for line in fh.read().decode("utf-8", errors="ignore").splitlines():
+                try:
+                    events.append(json.loads(line))
+                except ValueError:
+                    pass
+    shown = [e for e in events if e.get("event") != "nickname_recorded"][-args.last:]
+    if not shown:
+        print("  nothing yet")
+    for e in shown:
+        who = e.get("participant_id") or ""
+        extra = e.get("passage_id") or e.get("reason") or ""
+        if e.get("problems"):
+            extra = "; ".join(e["problems"][:1])[:70]
+        if e.get("event") == "delete":
+            extra = f"{len(e.get('rounds', []))} round(s)"
+        print(f"  {e.get('time_utc', '')[:16].replace('T', ' ')}  {e.get('event', ''):<18} {who:<13} {extra}")
+
+    day_ago = datetime.now(timezone.utc).timestamp() - 86400
+    def recent(e: dict) -> bool:
+        try:
+            return datetime.fromisoformat(e.get("time_utc", "")).timestamp() >= day_ago
+        except ValueError:
+            return False
+    refused = [e for e in events if recent(e) and e.get("event") in
+               ("upload_rejected", "upload_error", "upload_conflict")]
+    if refused:
+        problems.append(f"{len(refused)} upload(s) were rejected or failed in the last 24 hours "
+                        f"(details in {audit_path})")
+
+    print("\nPROBLEMS")
+    for line in problems or ["none found"]:
+        print(f"  - {line}" if problems else f"  {line}")
+    print("\nThis checks the backend on this computer only. To check the public address, open")
+    print("https://YOUR-ADDRESS/api/health from a phone on mobile data.")
+    return 1 if problems else 0
+
+
 def cmd_verify_storage(args: argparse.Namespace) -> int:
     storage = _storage(args)
     problems = storage.verify()
@@ -331,6 +511,10 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("nicknames", help="show stored nicknames (lookup aid for deletion requests)")
     p.add_argument("name", nargs="?", help="show only the IDs that gave this nickname")
     p.set_defaults(func=cmd_nicknames)
+
+    p = sub.add_parser("status", help="one screen: is it running, what was collected, recent activity")
+    p.add_argument("--last", type=int, default=10, help="how many recent events to show (default 10)")
+    p.set_defaults(func=cmd_status)
 
     sub.add_parser("verify-storage", help="re-hash stored files against their manifests"
                    ).set_defaults(func=cmd_verify_storage)

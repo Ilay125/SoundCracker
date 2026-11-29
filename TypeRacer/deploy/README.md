@@ -90,6 +90,7 @@ From a phone on mobile data, or any other network:
 
 | Task | How |
 |---|---|
+| Check that all is well | `typeracer status`: server running or not, rounds and minutes collected, last upload, free disk space, recent activity, problems |
 | See what came in | `typeracer list`, `typeracer coverage` |
 | Export the dataset | `typeracer export --zip` writes `exports\dataset-<time>\` and a zip |
 | Delete someone's data | `typeracer delete --participant P-XXXXXXXXXX`, or `typeracer delete --nickname NICKNAME` if they gave one |
@@ -104,6 +105,35 @@ From a phone on mobile data, or any other network:
 
 Invite codes are read at startup, so restart the backend after editing them. To stop
 collecting, remove the invite codes or run the uninstall command.
+
+## Opening the site from inside your own home network
+
+From a computer on the same network as the server, the public address often does not load
+(the page times out). Many home routers cannot send a connection out to their own public
+address and back in. Friends elsewhere are not affected.
+
+Ways around it:
+
+- **On the server itself**, open `http://localhost:8000/?invite=YOUR-CODE`. `typeracer invite`
+  prints that link. The microphone works there.
+- **On a phone**, switch off Wi-Fi and use mobile data.
+- **On another computer at home**, point the public name at the server's local address. Find
+  that address by running `ipconfig` on the server (the "IPv4 Address", for example
+  `192.168.1.50`). Then, on the other computer, in a Command Prompt opened with "Run as
+  administrator", using your own name and address:
+
+  ```bat
+  echo 192.168.1.50 YOUR-NAME.ddns.net>> %SystemRoot%\System32\drivers\etc\hosts
+  ipconfig /flushdns
+  ```
+
+  The site then loads over https as usual, microphone included. This only works while that
+  computer is at home: when you take a laptop elsewhere, remove the line again with
+  `notepad %SystemRoot%\System32\drivers\etc\hosts` (also from an administrator prompt).
+- Some routers have a setting called NAT loopback or hairpinning that fixes it for every device.
+
+Opening `http://192.168.1.50:8000` from another computer does not work, by design: the backend
+only listens on the server itself, and browsers refuse the microphone on a plain http address.
 
 ## If port forwarding is impossible
 

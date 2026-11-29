@@ -170,6 +170,8 @@ Run on the server itself. None of this is reachable over the network.
 
 | Command | What it does |
 |---|---|
+| `typeracer status` | One screen: is the server running, how much was collected, recent activity, problems. |
+| `typeracer invite` | Shows the invite code and the link to open. |
 | `typeracer list` | Lists the stored rounds. |
 | `typeracer coverage` | Characters and physical keys collected so far, pooled. |
 | `typeracer coverage --by-hardware` | The same, plus a table per reported keyboard. |

@@ -32,7 +32,8 @@ participant's browser  --HTTPS 443-->  Caddy  --HTTP-->  backend on 127.0.0.1:80
 4. Edit `config\server.toml`:
    - `data_dir`: an absolute path with enough space, outside this folder, for example
      `"D:/typeracer-data"`. One minute of audio is about 11 MB.
-   - `trust_proxy_headers = true`, because Caddy is in front.
+   - `trust_proxy_headers = true`, because Caddy is in front. Without it, one visitor's wrong
+     invite codes would pause everyone for 30 seconds instead of just that visitor.
    - `[consent]`: replace every `REPLACE` text. Participants read this before agreeing.
    - `[[invite]]`: keep the generated code, or add one block per group of friends.
 5. Test on the machine itself: `typeracer serve`, open `http://localhost:8000/debug.html`,

@@ -19,7 +19,7 @@ from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile
 
 from . import SCHEMA_VERSION, __version__
-from .auth import FailureLimiter, InviteAuth
+from .auth import LOCKOUT_SECONDS, FailureLimiter, InviteAuth
 from .config import Settings, load_settings
 from .logging_setup import audit, log, setup_logging
 from .models import UUID_PATTERN, Events, Metadata
@@ -78,8 +78,8 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
     mimetypes.add_type("application/json", ".json")
 
     auth = InviteAuth(settings.invites)
-    nicknames = NicknameStore(storage.data_dir)
     limiter = FailureLimiter()
+    nicknames = NicknameStore(storage.data_dir)
 
     app = FastAPI(title="TypeRacer dataset collection", version=__version__,
                   docs_url=None, redoc_url=None, openapi_url=None)
@@ -126,7 +126,8 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
         who = client_key(request)
         if limiter.blocked(who):
             return None, _error(429, "too_many_attempts",
-                                "Too many wrong invite codes. Wait ten minutes and try again.")
+                                f"Too many wrong invite codes. Wait {int(LOCKOUT_SECONDS)} seconds "
+                                "and try again.")
         label = auth.check(request.headers.get(INVITE_HEADER))
         if label is None:
             limiter.record_failure(who)

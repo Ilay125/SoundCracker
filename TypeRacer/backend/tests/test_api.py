@@ -36,13 +36,32 @@ def test_health_and_public_config_do_not_leak_secrets(client):
     assert cfg.headers["cache-control"] == "no-store"
 
 
-def test_invite_verify_and_rate_limit(client):
+def test_invite_verify_and_short_pause_after_a_burst_of_wrong_codes(client):
     assert client.post("/api/invite/verify", headers=client.invite_headers).status_code == 200
     assert client.post("/api/invite/verify").status_code == 401
-    for _ in range(9):
+    # a few mistakes cost nothing
+    for _ in range(5):
         assert client.post("/api/invite/verify", headers={"X-Invite-Code": "wrong"}).status_code == 401
-    # ten failures inside the window: even the right code is refused for now
-    assert client.post("/api/invite/verify", headers=client.invite_headers).status_code == 429
+    assert client.post("/api/invite/verify", headers=client.invite_headers).status_code == 200
+    # ten wrong codes in a row: a 30-second pause, and the message says so
+    for _ in range(4):
+        assert client.post("/api/invite/verify", headers={"X-Invite-Code": "wrong"}).status_code == 401
+    paused = client.post("/api/invite/verify", headers=client.invite_headers)
+    assert paused.status_code == 429 and "30 seconds" in paused.json()["message"]
+
+
+def test_pause_is_30_seconds_and_ends_by_itself():
+    import time
+
+    from typeracer_backend.auth import LOCKOUT_SECONDS, MAX_FAILURES, FailureLimiter
+
+    assert (MAX_FAILURES, LOCKOUT_SECONDS) == (10, 30.0)
+    limiter = FailureLimiter(max_failures=3, window_s=0.3)   # same rule, shrunk so the test is quick
+    for _ in range(3):
+        limiter.record_failure("someone")
+    assert limiter.blocked("someone") and not limiter.blocked("someone-else")
+    time.sleep(0.4)
+    assert not limiter.blocked("someone")
 
 
 def test_unknown_api_path_is_json_404(client):

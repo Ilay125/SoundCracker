@@ -91,6 +91,20 @@ typeracer serve
 `serve` starts the site and the API on `http://127.0.0.1:8000` and keeps running in that
 window until you press Ctrl+C.
 
+`serve` prints the exact link to open, with the invite code in it. `typeracer invite` prints
+it again at any time. The invite code is the password for the site; it lives in
+`config\server.toml` under `[[invite]]`.
+
+If the site says the invite code is not valid:
+
+- **Each computer has its own code.** `config\server.toml` is not copied by git, so a second
+  computer where you ran `init-config` has a different code. Run `typeracer invite` on the
+  computer that runs the server.
+- The code is case-sensitive and includes any hyphens or underscores.
+- After ten wrong codes within 30 seconds the site says "Too many wrong invite codes" and
+  refuses every code for 30 seconds. Wait, then use the right link.
+- After editing the code in the config, restart `serve`.
+
 Open `http://localhost:8000/?invite=<the code>` in Chrome or Edge. `localhost` counts as a
 secure page, so the microphone works without HTTPS on your own machine. Everyone else needs
 the HTTPS deployment in `deploy/README.md`.
@@ -255,6 +269,6 @@ through the Windows always-on computer: Caddy on ports 80 and 443 in front of th
   never in a round, a log or an export. Treat that file as private and do not share it with
   the dataset.
 - IP addresses are not written to the dataset, the logs, or (with the supplied Caddyfile) a
-  proxy log. The failed-invite limiter keeps them in memory only.
+  proxy log. The 30-second pause after wrong invite codes keeps them in memory only.
 - The recording contains whatever the microphone heard during a round. The on-device voice
   check only warns; it never discards anything and no audio goes to any other service.

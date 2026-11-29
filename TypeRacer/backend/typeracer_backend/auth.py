@@ -1,4 +1,4 @@
-"""Invite-code check and a small in-memory limiter for failed attempts."""
+"""Invite-code check and a short pause after a burst of wrong codes."""
 
 from __future__ import annotations
 
@@ -9,6 +9,12 @@ from collections import defaultdict, deque
 from typing import Deque, Dict, List, Optional
 
 from .config import Invite
+
+# After MAX_FAILURES wrong codes within LOCKOUT_SECONDS, every code from that
+# client is refused until the wrong tries are LOCKOUT_SECONDS old. This only
+# slows down automated guessing; a person who mistypes waits half a minute at most.
+MAX_FAILURES = 10
+LOCKOUT_SECONDS = 30.0
 
 
 class InviteAuth:
@@ -32,12 +38,12 @@ class InviteAuth:
 
 
 class FailureLimiter:
-    """Blocks a client after too many failed invite codes in a time window.
+    """Pauses a client briefly after a burst of wrong invite codes.
 
     Client addresses live only in this process's memory.
     """
 
-    def __init__(self, max_failures: int = 10, window_s: float = 600.0):
+    def __init__(self, max_failures: int = MAX_FAILURES, window_s: float = LOCKOUT_SECONDS):
         self.max_failures = max_failures
         self.window_s = window_s
         self._failures: Dict[str, Deque[float]] = defaultdict(deque)

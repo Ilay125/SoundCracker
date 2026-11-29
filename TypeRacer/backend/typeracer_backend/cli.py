@@ -40,6 +40,20 @@ def cmd_init_config(args: argparse.Namespace) -> int:
     return 0
 
 
+def _print_invite_links(settings, port: int) -> None:
+    print(f"Invite codes are read from {settings.config_path}. Open the site on this computer with:")
+    for inv in settings.invites:
+        print(f"  http://localhost:{port}/?invite={inv.code}    [{inv.label}]")
+
+
+def cmd_invite(args: argparse.Namespace) -> int:
+    settings = load_settings(args.config)
+    _print_invite_links(settings, settings.port)
+    print("For friends, replace http://localhost:PORT with your public https address.")
+    print("The codes belong to this computer's config file: another computer has its own.")
+    return 0
+
+
 def cmd_serve(args: argparse.Namespace) -> int:
     import uvicorn
     from .app import create_app
@@ -48,6 +62,10 @@ def cmd_serve(args: argparse.Namespace) -> int:
     port = args.port or settings.port
     app = create_app(settings)
     print(f"TypeRacer backend on http://{host}:{port}  (data: {settings.data_dir})")
+    # Shown on this console only (never written to a log), so the operator
+    # does not have to look the invite code up in the config file.
+    _print_invite_links(settings, port)
+    print("Press Ctrl+C to stop.", flush=True)
     # access_log is off so client IP addresses are not written anywhere.
     uvicorn.run(app, host=host, port=port, access_log=False, log_level="warning",
                 proxy_headers=False, server_header=False)
@@ -267,6 +285,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("init-config", help="create config/server.toml with a random invite code"
                    ).set_defaults(func=cmd_init_config)
+
+    sub.add_parser("invite", help="show this computer's invite code(s) and the link to open"
+                   ).set_defaults(func=cmd_invite)
 
     p = sub.add_parser("serve", help="run the API and serve the frontend")
     p.add_argument("--host", default=None)

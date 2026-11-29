@@ -23,9 +23,10 @@ max_upload_mb = 64
 # Longest accepted recording, in seconds.
 max_round_seconds = 600
 
-# Set to true only when a reverse proxy you control (Caddy) is in front, so
-# the failed-invite rate limiter can use X-Forwarded-For. Addresses are kept
-# in memory only and never written to disk.
+# After 10 wrong invite codes within 30 seconds, that visitor has to wait 30
+# seconds. Set this to true only when a reverse proxy you control (Caddy) is in
+# front, so the pause applies to the visitor's own address instead of to
+# everyone at once. Addresses are kept in memory only, never written to disk.
 trust_proxy_headers = false
 
 # Serve the frontend/ folder from this process (same origin as the API).

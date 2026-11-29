@@ -17,7 +17,7 @@ async function readError(response) {
   try { body = await response.json(); } catch { /* not JSON */ }
   const code = (body && body.error) || `http_${response.status}`;
   const message = (body && body.message) || `The server answered ${response.status}.`;
-  // 4xx answers will not change on retry, except auth/rate-limit ones.
+  // 4xx answers will not change on retry, except "try again later" ones.
   const retryable = response.status >= 500 || response.status === 429 || response.status === 408;
   return new ApiError(message, {
     status: response.status, code, problems: (body && body.problems) || [], retryable,

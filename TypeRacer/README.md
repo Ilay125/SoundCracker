@@ -31,11 +31,54 @@ Everything lives in this folder. Nothing outside it is needed or changed.
 Stack: Python 3.14 with FastAPI and uvicorn; files on disk, no database. One process serves
 both the site and the API, so they share an origin.
 
-## Start it locally
+## Quick installation
+
+You need **Python 3.14** on PATH and nothing else: no Node, no database, no build step.
+Everything is installed into a virtual environment inside this folder (`.venv`), so nothing
+is added to your system Python.
+
+Run these in PowerShell from the `TypeRacer` folder:
 
 ```powershell
-.\setup.ps1 -Dev            # creates .venv here and installs dependencies (-Dev adds test tools)
-.\typeracer.ps1 init-config # creates config\server.toml and prints a random invite code
+python --version                                                   # should print Python 3.14.x
+python -m venv .venv                                               # create the environment
+.\.venv\Scripts\python -m pip install --upgrade pip
+.\.venv\Scripts\python -m pip install -r backend\requirements.txt  # what the server needs
+```
+
+That installs the three runtime packages: `fastapi`, `uvicorn` and `python-multipart`.
+
+To also run the tests and the analysis tools (`tools\verify_sync.py`), install the
+development set instead. It includes the runtime packages:
+
+```powershell
+.\.venv\Scripts\python -m pip install -r backend\requirements-dev.txt
+```
+
+That adds `pytest`, `httpx`, `playwright`, `numpy` and `scipy`. The browser tests drive the
+Chrome that is already installed on the machine, so there is no `playwright install` step.
+
+Check the result:
+
+```powershell
+.\.venv\Scripts\python -m pip list
+.\.venv\Scripts\python -c "import fastapi, uvicorn; print('ok')"
+```
+
+Notes:
+
+- `.\setup.ps1` runs the same commands in one go (`.\setup.ps1 -Dev` for the development set).
+- You do not need to activate the environment. The commands in this README call
+  `.\.venv\Scripts\python` directly, and `.\typeracer.ps1` does that for you.
+- On Linux or macOS the interpreter is `.venv/bin/python` instead of `.\.venv\Scripts\python`.
+- To update later, run the same `pip install -r ...` line again.
+
+## Start it locally
+
+After the installation above:
+
+```powershell
+.\typeracer.ps1 init-config # creates config\server.toml and prints a random invite code (once)
 .\typeracer.ps1 serve       # http://127.0.0.1:8000
 ```
 

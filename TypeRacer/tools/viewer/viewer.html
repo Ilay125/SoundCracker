@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round viewer - Keyboard Sound Typing Study</title>
+<!--
+  Offline viewer for recorded rounds. One file, no server, no network:
+  open it in Chrome or Edge (double-click, or run viewer.cmd in the TypeRacer folder).
+
+  Pick a folder that contains rounds (data\rounds, an export, or one round folder with
+  audio.wav + events.json + metadata.json). Then:
+    * click any letter of the passage to hear the recording around that key press;
+    * press Play to replay the whole round: the audio plays and the text fills in as it was typed.
+
+  Nothing is uploaded anywhere. The browser's folder prompt says "upload" only because
+  that is its generic wording for letting a page read local files.
+-->
+<style>
+.viz-root { color-scheme: light; --surface-1:#ffffff; --page:#f4f5f7; --text-primary:#191919;
+  --text-secondary:#666666; --grid:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,0.12);
+  --series-1:#257de0; --series-2:#f47230; --series-3:#00b894; --done:#1e7a3c; --error:#b3261e;
+  --error-bg:#fdecea; --active:#ffe58a; --select:#257de0; --wash:rgba(25,25,25,0.08); }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .viz-root {
+  color-scheme: dark; --surface-1:#191919; --page:#0b0b0b; --text-primary:#efefef;
+  --text-secondary:#9c9c9c; --grid:#303030; --axis:#474747; --border:rgba(255,255,255,0.14);
+  --series-1:#338ced; --series-2:#e76624; --series-3:#00a888; --done:#6fd08c; --error:#ff8a80;
+  --error-bg:#3a1f1d; --active:#6b5a12; --select:#338ced; --wash:rgba(255,255,255,0.10); } }
+:root[data-theme="dark"] .viz-root { color-scheme: dark; --surface-1:#191919; --page:#0b0b0b;
+  --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#303030; --axis:#474747;
+  --border:rgba(255,255,255,0.14); --series-1:#338ced; --series-2:#e76624; --series-3:#00a888;
+  --done:#6fd08c; --error:#ff8a80; --error-bg:#3a1f1d; --active:#6b5a12; --select:#338ced;
+  --wash:rgba(255,255,255,0.10); }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+.viz-root { min-height: 100vh; background: var(--page); color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.45; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 18px;
+  background: var(--surface-1); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 5; }
+header h1 { font-size: 17px; margin: 0 8px 0 0; }
+#status { color: var(--text-secondary); font-size: 13px; }
+.layout { display: flex; gap: 16px; padding: 16px 18px; align-items: flex-start; }
+#sidebar { flex: 0 0 290px; max-height: calc(100vh - 90px); overflow-y: auto; }
+#main { flex: 1; min-width: 0; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; margin-bottom: 14px; }
+h2 { font-size: 14px; margin: 0 0 8px; }
+.sub { color: var(--text-secondary); font-size: 13px; margin: 0 0 8px; }
+button, select, input[type="number"] { font: inherit; color: var(--text-primary); background: var(--surface-1);
+  border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px; }
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--series-1); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button.primary { background: var(--series-1); border-color: var(--series-1); color: #ffffff; font-weight: 600; }
+:focus-visible { outline: 3px solid var(--series-1); outline-offset: 2px; }
+input[type="number"] { width: 78px; padding: 5px 8px; }
+#rounds { list-style: none; margin: 0; padding: 0; }
+#rounds li { padding: 7px 9px; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 5px;
+  cursor: pointer; font-size: 13px; background: var(--surface-1); }
+#rounds li:hover { border-color: var(--series-1); }
+#rounds li.current { border-color: var(--series-1); box-shadow: inset 3px 0 0 var(--series-1); }
+#rounds .who { font-weight: 600; }
+#rounds .meta { color: var(--text-secondary); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.controls label { font-size: 13px; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 6px; }
+.group { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#clock { font-variant-numeric: tabular-nums; color: var(--text-secondary); font-size: 13px; min-width: 110px; }
+canvas { display: block; width: 100%; border-radius: 6px; background: var(--page); }
+#overview { height: 84px; cursor: pointer; }
+#zoom { height: 170px; }
+.passage { font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; font-size: 21px;
+  line-height: 2; white-space: pre-wrap; overflow-wrap: break-word; padding: 10px 14px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--page); }
+.ch { border-radius: 3px; cursor: pointer; padding: 2px 0; }
+.ch:hover { background: var(--wash); }
+.ch.untyped { color: var(--text-secondary); opacity: 0.5; cursor: default; }
+.ch.typed { color: var(--done); }
+.ch.active { background: var(--active); }
+.ch.selected { box-shadow: 0 0 0 2px var(--select); }
+.err-buf { background: var(--error); color: #ffffff; border-radius: 3px; }
+#ticker { min-height: 22px; font-size: 13px; color: var(--text-secondary); margin: 8px 0 0; }
+#chips { display: flex; flex-wrap: wrap; gap: 4px; max-height: 150px; overflow-y: auto; }
+.chip { font-family: ui-monospace, Consolas, monospace; font-size: 12px; padding: 2px 7px;
+  border: 1px solid var(--border); border-radius: 999px; cursor: pointer; background: var(--surface-1);
+  color: var(--text-primary); }
+.chip:hover { border-color: var(--series-1); }
+.chip.typo, .chip.rejected { border-color: var(--error); }
+.chip.edit, .chip.modifier { color: var(--text-secondary); }
+.chip.selected { box-shadow: 0 0 0 2px var(--select); }
+.chip.active { background: var(--active); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--text-secondary); margin: 6px 0; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { display: inline-block; width: 18px; height: 3px; border-radius: 2px; }
+.sw.box { height: 12px; width: 14px; border-radius: 3px; }
+#detail { font-size: 13px; margin: 0 0 6px; font-variant-numeric: tabular-nums; }
+dl.info { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 0; font-size: 13px; }
+dl.info dt { color: var(--text-secondary); } dl.info dd { margin: 0; overflow-wrap: anywhere; }
+.warn { color: var(--error); }
+[hidden] { display: none !important; }
+#drop { border: 2px dashed var(--axis); border-radius: 10px; padding: 34px 20px; text-align: center; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<header>
+  <h1>Round viewer</h1>
+  <button type="button" id="pick" class="primary">Choose data folder</button>
+  <input type="file" id="folder" webkitdirectory multiple hidden>
+  <span id="status">No folder opened. Nothing leaves this computer.</span>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" hidden>
+    <div class="card">
+      <h2 id="rounds-title">Rounds</h2>
+      <ul id="rounds"></ul>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div id="intro" class="card">
+      <div id="drop">
+        <p><strong>Choose a data folder to begin.</strong></p>
+        <p>Pick <code>data\rounds</code>, an export folder, or a single round folder
+          (the one holding <code>audio.wav</code>, <code>events.json</code> and <code>metadata.json</code>).</p>
+        <p>The browser asks whether to "upload" the files: that is its wording for letting this page
+          read them. They stay on this computer.</p>
+      </div>
+    </div>
+
+    <div id="viewer" hidden>
+      <div class="card">
+        <dl class="info" id="info"></dl>
+      </div>
+
+      <div class="card">
+        <div class="controls">
+          <div class="group">
+            <button type="button" id="play" class="primary">Play</button>
+            <button type="button" id="stop">Stop</button>
+            <label>Speed
+              <select id="speed">
+                <option value="1">1x</option><option value="0.5">0.5x</option><option value="0.25">0.25x</option>
+              </select>
+            </label>
+            <span id="clock">0.00 / 0.00 s</span>
+          </div>
+          <div class="group">
+            <label title="How long after its marker a key's click is assumed to start">Click delay
+              <select id="delay-mode">
+                <option value="auto">Measured from this recording</option>
+                <option value="none">None (stored markers as they are)</option>
+                <option value="custom">Custom</option>
+              </select>
+            </label>
+            <label><input type="number" id="delay-custom" step="1" value="0"> ms</label>
+          </div>
+          <div class="group">
+            <label>Clip <input type="number" id="pre" min="0" max="500" step="5" value="15"> ms before,</label>
+            <label><input type="number" id="post" min="20" max="1000" step="10" value="120"> ms after</label>
+            <label><input type="checkbox" id="stop-next" checked> stop before the next key</label>
+          </div>
+        </div>
+        <p class="sub" id="delay-note" style="margin-top:8px"></p>
+        <canvas id="overview" aria-label="Whole recording with key presses; click to play from there"></canvas>
+        <div class="legend">
+          <span><i class="sw" style="background:var(--series-1)"></i>Recording</span>
+          <span><i class="sw" style="background:var(--series-2)"></i>Key presses</span>
+          <span><i class="sw" style="background:var(--text-primary)"></i>Playback position</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Passage: click a letter to hear its key press</h2>
+        <div class="passage" id="passage"></div>
+        <p id="ticker" aria-live="polite"></p>
+      </div>
+
+      <div class="card">
+        <h2>The key press you clicked</h2>
+        <p id="detail">Click a letter above.</p>
+        <canvas id="zoom" aria-label="Recording around the selected key press, with its markers"></canvas>
+        <div class="legend">
+          <span><i class="sw" style="background:var(--series-1)"></i>Recording</span>
+          <span><i class="sw" style="background:var(--series-2)"></i>Key-down marker as stored</span>
+          <span><i class="sw" style="background:var(--series-3)"></i>Marker plus click delay</span>
+          <span><i class="sw" style="background:var(--axis)"></i>Key-up marker</span>
+          <span><i class="sw box" style="background:var(--wash)"></i>What is played</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Every key press, in order</h2>
+        <p class="sub">Includes typos, Backspace, Shift and presses that broke a rule (red outline). Click one to hear it.</p>
+        <div id="chips"></div>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const S = {
+  rounds: [], current: null, ctx: null, buffer: null, samples: null, sr: 48000,
+  meta: null, events: null, keydowns: [], byPos: new Map(), bySeq: new Map(),
+  autoDelay: null, selected: null, lastPlayed: null,
+  play: null,       // {source, startedAt, offset, rate}
+  pausedAt: 0, overviewPeaks: null,
+};
+window.__viewer = S;
+
+// ---------------------------------------------------------------- loading --
+
+$('pick').addEventListener('click', () => $('folder').click());
+$('folder').addEventListener('change', (e) => openFiles([...e.target.files]));
+
+function dirOf(file) {
+  const rel = file.webkitRelativePath || file.name;
+  const i = rel.lastIndexOf('/');
+  return i < 0 ? '' : rel.slice(0, i);
+}
+
+async function openFiles(files) {
+  stopPlayback();
+  const groups = new Map();
+  for (const f of files) {
+    const name = f.name.toLowerCase();
+    if (name !== 'audio.wav' && name !== 'events.json' && name !== 'metadata.json') continue;
+    const dir = dirOf(f);
+    if (!groups.has(dir)) groups.set(dir, {});
+    groups.get(dir)[name] = f;
+  }
+  const complete = [...groups.entries()].filter(([, g]) => g['audio.wav'] && g['events.json'] && g['metadata.json']);
+  if (complete.length === 0) {
+    $('status').textContent = 'No rounds found in that folder (a round has audio.wav, events.json and metadata.json).';
+    return;
+  }
+  $('status').textContent = `Reading ${complete.length} round(s)...`;
+  const rounds = [];
+  for (const [dir, g] of complete) {
+    try {
+      const meta = JSON.parse(await g['metadata.json'].text());
+      rounds.push({ dir, files: g, meta });
+    } catch (err) { /* unreadable metadata: skip this round */ }
+  }
+  rounds.sort((a, b) => String(a.meta.timing.wall_clock_start_iso).localeCompare(String(b.meta.timing.wall_clock_start_iso)));
+  S.rounds = rounds;
+  renderRoundList();
+  $('status').textContent = `${rounds.length} round(s) loaded from this computer.`;
+  $('intro').hidden = true;
+  $('viewer').hidden = false;
+  $('sidebar').hidden = rounds.length < 2;
+  await openRound(0);
+}
+
+function renderRoundList() {
+  const ul = $('rounds');
+  ul.textContent = '';
+  $('rounds-title').textContent = `Rounds (${S.rounds.length})`;
+  S.rounds.forEach((r, i) => {
+    const m = r.meta;
+    const li = document.createElement('li');
+    li.dataset.index = String(i);
+    const who = document.createElement('div');
+    who.className = 'who';
+    who.textContent = `${m.participant_id}  ${m.passage.id}`;
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    const when = String(m.timing.wall_clock_start_iso || '').replace('T', ' ').slice(0, 16);
+    meta.textContent = `${when} UTC, ${m.audio.duration_s.toFixed(0)} s, ${m.status}`;
+    li.append(who, meta);
+    li.addEventListener('click', () => openRound(i));
+    ul.appendChild(li);
+  });
+}
+
+// Reads our WAV files: 32-bit float (format 3 or extensible) and, for convenience, 16-bit PCM.
+function parseWav(buffer) {
+  const v = new DataView(buffer);
+  const tag = (o) => String.fromCharCode(v.getUint8(o), v.getUint8(o + 1), v.getUint8(o + 2), v.getUint8(o + 3));
+  if (tag(0) !== 'RIFF' || tag(8) !== 'WAVE') throw new Error('not a WAV file');
+  let pos = 12, fmt = null, data = null;
+  while (pos + 8 <= buffer.byteLength) {
+    const id = tag(pos), size = v.getUint32(pos + 4, true), body = pos + 8;
+    if (id === 'fmt ') {
+      let format = v.getUint16(body, true);
+      if (format === 0xFFFE && size >= 26) format = v.getUint16(body + 24, true);   // extensible: sub-format
+      fmt = { format, channels: v.getUint16(body + 2, true), rate: v.getUint32(body + 4, true), bits: v.getUint16(body + 14, true) };
+    } else if (id === 'data') {
+      data = { offset: body, bytes: Math.min(size, buffer.byteLength - body) };
+    }
+    pos = body + size + (size & 1);
+  }
+  if (!fmt || !data) throw new Error('WAV file has no fmt or data chunk');
+  const frames = Math.floor(data.bytes / (fmt.channels * fmt.bits / 8));
+  const out = new Float32Array(frames);
+  const step = fmt.channels * fmt.bits / 8;
+  if (fmt.format === 3 && fmt.bits === 32) {
+    for (let i = 0; i < frames; i += 1) out[i] = v.getFloat32(data.offset + i * step, true);
+  } else if (fmt.format === 1 && fmt.bits === 16) {
+    for (let i = 0; i < frames; i += 1) out[i] = v.getInt16(data.offset + i * step, true) / 32768;
+  } else {
+    throw new Error(`unsupported WAV encoding (format ${fmt.format}, ${fmt.bits} bits)`);
+  }
+  return { samples: out, sampleRate: fmt.rate };
+}
+
+async function openRound(index) {
+  stopPlayback();
+  const r = S.rounds[index];
+  S.current = index;
+  for (const li of $('rounds').children) li.classList.toggle('current', Number(li.dataset.index) === index);
+  $('status').textContent = 'Opening round...';
+  try {
+    S.events = JSON.parse(await r.files['events.json'].text());
+    const wav = parseWav(await r.files['audio.wav'].arrayBuffer());
+    S.samples = wav.samples;
+    S.sr = wav.sampleRate;
+  } catch (err) {
+    $('status').textContent = `Could not open that round: ${err.message}`;
+    return;
+  }
+  S.meta = r.meta;
+  if (!S.ctx) S.ctx = new AudioContext();
+  S.buffer = S.ctx.createBuffer(1, S.samples.length, S.sr);
+  S.buffer.copyToChannel(S.samples, 0);
+
+  // every physical key press, in order; and which press typed each passage position
+  S.keydowns = S.events.key_events.filter((e) => e.type === 'keydown' && !e.repeat && e.est_sample_offset !== null);
+  S.bySeq = new Map(S.events.key_events.map((e) => [e.seq, e]));
+  S.byPos = new Map();
+  for (const e of S.keydowns) if (e.classification === 'match') S.byPos.set(e.passage_pos, e);
+
+  S.autoDelay = estimateDelay();
+  S.selected = null;
+  S.lastPlayed = null;
+  S.pausedAt = 0;
+  S.overviewPeaks = null;
+  if (!S.autoDelay && $('delay-mode').value === 'auto') $('delay-mode').value = 'none';
+  $('delay-mode').querySelector('option[value="auto"]').disabled = !S.autoDelay;
+
+  renderInfo();
+  renderPassage();
+  renderChips();
+  renderDelayNote();
+  applyTrace(0);
+  drawOverview();
+  drawZoom();
+  $('detail').textContent = 'Click a letter above.';
+  $('status').textContent = `${S.rounds.length} round(s) loaded from this computer.`;
+}
+
+// ------------------------------------------------------------ click delay --
+// Estimates how long after its marker a key's click starts, for this recording:
+// one lag that best lines all markers up with loud moments, then the click onset
+// near each marker, then the median. Same idea as tools/verify_sync.py.
+
+function estimateDelay() {
+  const x = S.samples, sr = S.sr, n = x.length;
+  const markers = S.keydowns
+    .filter((e) => ['match', 'typo', 'edit'].includes(e.classification) && !e.flags.includes('overlap'))
+    .map((e) => e.est_sample_offset);
+  if (markers.length < 5 || n < sr) return null;
+
+  const win = Math.max(1, Math.round(sr * 0.0005));
+  const env = new Float32Array(n);
+  let sum = 0;
+  const sq = new Float32Array(n);
+  for (let i = 1; i < n; i += 1) { const d = x[i] - x[i - 1]; sq[i] = d * d; }   // first difference = crude high-pass
+  for (let i = 0; i < n; i += 1) {
+    sum += sq[i];
+    if (i >= win) sum -= sq[i - win];
+    env[i] = Math.sqrt(Math.max(0, sum) / win);
+  }
+  const step = Math.max(1, Math.round(sr * 0.001));
+  const bins = Math.floor(n / step);
+  const binned = new Float32Array(bins);
+  for (let b = 0; b < bins; b += 1) {
+    let m = 0;
+    for (let i = b * step; i < (b + 1) * step; i += 1) if (env[i] > m) m = env[i];
+    binned[b] = m;
+  }
+  const sorted = Float32Array.from(binned).sort();
+  const med = sorted[Math.floor(bins / 2)];
+  const dev = Float32Array.from(binned, (v) => Math.abs(v - med)).sort();
+  const threshold = med + 8 * 1.4826 * dev[Math.floor(bins / 2)] + 1e-9;
+
+  let best = -Infinity, bestLag = 0;
+  const scores = [];
+  for (let lag = -150; lag <= 400; lag += 1) {
+    let s = 0;
+    for (const m of markers) {
+      const b = Math.round(m / step) + lag;
+      if (b >= 0 && b < bins - 1) s += Math.max(binned[b], binned[b + 1]);
+    }
+    scores.push(s);
+    if (s > best) { best = s; bestLag = lag; }
+  }
+  const typical = scores.slice().sort((a, b) => a - b)[Math.floor(scores.length / 2)];
+  if (!(best > 1.5 * typical)) return null;   // no clear relation between markers and sound
+
+  const half = Math.round(sr * 0.03);
+  const delays = [];
+  for (const m of markers) {
+    const centre = m + bestLag * step;
+    const lo = Math.max(0, centre - half), hi = Math.min(n, centre + half);
+    let peak = 0;
+    for (let i = lo; i < hi; i += 1) if (env[i] > peak) peak = env[i];
+    if (peak < threshold * 1.5) continue;
+    const level = Math.max(threshold, 0.2 * peak);
+    for (let i = lo; i < hi; i += 1) {
+      if (env[i] >= level) { delays.push((i - m) / sr * 1000); break; }
+    }
+  }
+  if (delays.length < 5) return null;
+  delays.sort((a, b) => a - b);
+  const q = (p) => delays[Math.min(delays.length - 1, Math.floor(p * (delays.length - 1)))];
+  return { ms: q(0.5), spread: q(0.75) - q(0.25), keys: delays.length };
+}
+
+function delayMs() {
+  const mode = $('delay-mode').value;
+  if (mode === 'auto' && S.autoDelay) return S.autoDelay.ms;
+  if (mode === 'custom') return Number($('delay-custom').value) || 0;
+  return 0;
+}
+const delaySamples = () => Math.round(delayMs() / 1000 * S.sr);
+
+function renderDelayNote() {
+  const a = S.autoDelay;
+  $('delay-note').textContent = a
+    ? `In this recording a key's click starts about ${a.ms.toFixed(1)} ms after its stored marker ` +
+      `(median of ${a.keys} key presses; the middle half of them are within ${a.spread.toFixed(1)} ms of each other). ` +
+      `Now using a click delay of ${delayMs().toFixed(1)} ms.`
+    : `The click delay could not be measured in this recording (too few key presses, or no clear clicks). ` +
+      `Now using a click delay of ${delayMs().toFixed(1)} ms.`;
+}
+
+for (const id of ['delay-mode', 'delay-custom']) {
+  $(id).addEventListener('change', () => {
+    if (id === 'delay-custom') $('delay-mode').value = 'custom';
+    renderDelayNote();
+    drawOverview();
+    drawZoom();
+  });
+}
+
+// ------------------------------------------------------------------- views --
+
+function renderInfo() {
+  const m = S.meta, hw = m.hardware || {};
+  const keyboard = hw.form_skipped ? 'not reported'
+    : [hw.brand, hw.line, hw.variant].filter((c) => c && c.id !== 'unknown' && c.id !== 'other').map((c) => c.label).join(' / ')
+      || hw.product_free_text || hw.keyboard_type || 'not reported';
+  const warnings = (m.quality.warnings || []).map((w) => w.code).join(', ') || 'none';
+  const gaps = (m.audio.gaps || []).length, runs = (m.audio.silent_runs || []).length;
+  const rows = [
+    ['Round', `${m.round_id} (${m.status})`],
+    ['Participant', m.participant_id],
+    ['Passage', `${m.passage.id}, ${m.passage.text.length} characters, ${m.stats.chars_completed} typed`],
+    ['Recorded', `${String(m.timing.wall_clock_start_iso).replace('T', ' ').slice(0, 19)} UTC, ${m.audio.duration_s.toFixed(1)} s at ${S.sr} Hz`],
+    ['Keyboard', keyboard],
+    ['Key presses', `${S.keydowns.length} (${m.stats.n_typo} typos, ${m.stats.n_edit} Backspace, ${m.stats.n_rejected} broke a rule)`],
+    ['Recording notes', `warnings: ${warnings}; ${gaps} gap(s), ${runs} inserted-silence run(s)`],
+  ];
+  const dl = $('info');
+  dl.textContent = '';
+  for (const [k, val] of rows) {
+    const dt = document.createElement('dt'); dt.textContent = k;
+    const dd = document.createElement('dd'); dd.textContent = val;
+    dl.append(dt, dd);
+  }
+}
+
+const SHOW = { ' ': '␣' };
+function keyLabel(e) {
+  if (e.key === ' ') return 'Space';
+  return e.key.length === 1 ? e.key : e.key;
+}
+
+function renderPassage() {
+  const box = $('passage');
+  box.textContent = '';
+  S.chars = [];
+  [...S.meta.passage.text].forEach((ch, i) => {
+    const span = document.createElement('span');
+    span.className = 'ch';
+    span.textContent = ch;
+    span.dataset.pos = String(i);
+    const ev = S.byPos.get(i);
+    if (ev) {
+      span.title = `${keyLabel(ev)} (${ev.code}) at ${(ev.est_sample_offset / S.sr).toFixed(3)} s`;
+      span.addEventListener('click', () => playKey(ev));
+    } else {
+      span.classList.add('untyped');
+      span.title = 'not typed in this round';
+    }
+    box.appendChild(span);
+    S.chars.push(span);
+  });
+  S.errEl = document.createElement('span');
+  S.errEl.className = 'err-buf';
+}
+
+function renderChips() {
+  const box = $('chips');
+  box.textContent = '';
+  S.chipBySeq = new Map();
+  for (const e of S.keydowns) {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = `chip ${e.classification}`;
+    chip.textContent = e.key === ' ' ? '␣' : (e.key.length === 1 ? e.key : e.key.replace('Backspace', '⌫'));
+    chip.title = `${e.code}: ${e.classification}${e.rejection_reason ? ` (${e.rejection_reason})` : ''} at ${(e.est_sample_offset / S.sr).toFixed(3)} s`;
+    chip.addEventListener('click', () => playKey(e));
+    box.appendChild(chip);
+    S.chipBySeq.set(e.seq, chip);
+  }
+}
+
+function markSelected(ev) {
+  for (const el of document.querySelectorAll('.selected')) el.classList.remove('selected');
+  if (!ev) return;
+  if (ev.classification === 'match' && S.chars[ev.passage_pos]) S.chars[ev.passage_pos].classList.add('selected');
+  const chip = S.chipBySeq.get(ev.seq);
+  if (chip) chip.classList.add('selected');
+}
+
+// ---------------------------------------------------------- one key press --
+
+function clipFor(ev) {
+  const sr = S.sr, d = delaySamples();
+  const pre = Math.round((Number($('pre').value) || 0) / 1000 * sr);
+  const post = Math.round((Number($('post').value) || 120) / 1000 * sr);
+  let start = ev.est_sample_offset + d - pre;
+  let end = ev.est_sample_offset + d + post;
+  if ($('stop-next').checked) {
+    const i = S.keydowns.indexOf(ev);
+    const next = S.keydowns[i + 1];
+    if (next) end = Math.min(end, next.est_sample_offset + d - pre);   // stop where the next clip would begin
+  }
+  start = Math.max(0, start);
+  end = Math.min(S.samples.length, Math.max(end, start + Math.round(0.03 * sr)));
+  return { start, end };
+}
+
+async function playKey(ev) {
+  stopPlayback();
+  if (S.ctx.state !== 'running') await S.ctx.resume();
+  const { start, end } = clipFor(ev);
+  const src = S.ctx.createBufferSource();
+  src.buffer = S.buffer;
+  const gain = S.ctx.createGain();           // 2 ms fades so the cut itself makes no click
+  const t0 = S.ctx.currentTime + 0.02, dur = (end - start) / S.sr, fade = Math.min(0.002, dur / 4);
+  gain.gain.setValueAtTime(0, t0);
+  gain.gain.linearRampToValueAtTime(1, t0 + fade);
+  gain.gain.setValueAtTime(1, t0 + dur - fade);
+  gain.gain.linearRampToValueAtTime(0, t0 + dur);
+  src.connect(gain).connect(S.ctx.destination);
+  src.start(t0, start / S.sr, dur);
+  S.selected = ev;
+  S.lastPlayed = { seq: ev.seq, start, end };
+  markSelected(ev);
+  const up = ev.paired_seq !== null ? S.bySeq.get(ev.paired_seq) : null;
+  const held = up && up.est_sample_offset !== null ? `, held ${((up.est_sample_offset - ev.est_sample_offset) / S.sr * 1000).toFixed(0)} ms` : '';
+  $('detail').textContent =
+    `${keyLabel(ev)} (${ev.code}), ${ev.classification}${ev.rejection_reason ? ` (${ev.rejection_reason})` : ''}: ` +
+    `marker at ${(ev.est_sample_offset / S.sr).toFixed(3)} s (sample ${ev.est_sample_offset})${held}. ` +
+    `Playing ${(start / S.sr).toFixed(3)} to ${(end / S.sr).toFixed(3)} s (${((end - start) / S.sr * 1000).toFixed(0)} ms).`;
+  drawZoom();
+}
+
+for (const id of ['pre', 'post', 'stop-next']) $(id).addEventListener('change', () => drawZoom());
+
+// ---------------------------------------------------------- whole-round play --
+
+function audiblePosition() {
+  if (!S.play) return S.pausedAt;
+  const latency = S.ctx.outputLatency || S.ctx.baseLatency || 0;   // what is heard lags what is scheduled
+  const t = (S.ctx.currentTime - S.play.startedAt - latency) * S.play.rate + S.play.offset;
+  return Math.max(S.play.offset, Math.min(S.samples.length / S.sr, t));
+}
+
+async function startPlayback(fromSeconds) {
+  stopPlayback(true);
+  if (S.ctx.state !== 'running') await S.ctx.resume();
+  const total = S.samples.length / S.sr;
+  const offset = fromSeconds >= total - 0.05 ? 0 : Math.max(0, fromSeconds);
+  const rate = Number($('speed').value) || 1;
+  const src = S.ctx.createBufferSource();
+  src.buffer = S.buffer;
+  src.playbackRate.value = rate;
+  src.connect(S.ctx.destination);
+  const startedAt = S.ctx.currentTime + 0.03;
+  src.start(startedAt, offset);
+  const play = { source: src, startedAt, offset, rate };
+  src.onended = () => { if (S.play === play) { S.pausedAt = 0; finishPlayback(); } };
+  S.play = play;
+  $('play').textContent = 'Pause';
+  markSelected(null);
+  requestAnimationFrame(tick);
+}
+
+function finishPlayback() {
+  S.play = null;
+  $('play').textContent = 'Play';
+  for (const el of document.querySelectorAll('.active')) el.classList.remove('active');
+  drawOverview();
+  updateClock();
+}
+
+function stopPlayback(keepPosition = false) {
+  if (S.play) {
+    const pos = audiblePosition();
+    const src = S.play.source;
+    S.play = null;
+    try { src.onended = null; src.stop(); } catch (err) { /* already stopped */ }
+    S.pausedAt = keepPosition ? pos : S.pausedAt;
+  }
+  $('play').textContent = 'Play';
+  for (const el of document.querySelectorAll('.active')) el.classList.remove('active');
+}
+
+$('play').addEventListener('click', () => {
+  if (!S.buffer) return;
+  if (S.play) { stopPlayback(true); drawOverview(); updateClock(); } else startPlayback(S.pausedAt);
+});
+$('stop').addEventListener('click', () => {
+  stopPlayback();
+  S.pausedAt = 0;
+  applyTrace(0);
+  drawOverview();
+  updateClock();
+});
+$('speed').addEventListener('change', () => { if (S.play) startPlayback(audiblePosition()); });
+document.addEventListener('keydown', (e) => {
+  if (e.code === 'Space' && S.buffer && !['INPUT', 'SELECT', 'BUTTON'].includes(document.activeElement.tagName)) {
+    e.preventDefault();
+    $('play').click();
+  }
+});
+
+function updateClock() {
+  const total = S.samples ? S.samples.length / S.sr : 0;
+  $('clock').textContent = `${audiblePosition().toFixed(2)} / ${total.toFixed(2)} s`;
+}
+
+// Rebuilds what the participant's screen looked like at a given moment of the recording,
+// by replaying the key events up to it (each one shifted by the click delay).
+function applyTrace(seconds) {
+  const limit = seconds * S.sr - delaySamples();
+  let pos = 0, lastMatch = null, last = null;
+  const errors = [];
+  for (const e of S.keydowns) {
+    if (e.est_sample_offset > limit) break;
+    last = e;
+    if (e.effect === 'advance') { pos = e.passage_pos + 1; lastMatch = e; }
+    else if (e.effect === 'error_added') errors.push(e.key);
+    else if (e.effect === 'error_removed') errors.pop();
+  }
+  S.chars.forEach((span, i) => span.classList.toggle('typed', i < pos));
+  if (S.errEl.parentNode) S.errEl.parentNode.removeChild(S.errEl);
+  if (errors.length && pos < S.chars.length) {
+    S.errEl.textContent = errors.map((c) => SHOW[c] || c).join('');
+    $('passage').insertBefore(S.errEl, S.chars[pos]);
+  }
+  // flash the key being pressed right now (for 150 ms of recording time)
+  for (const el of document.querySelectorAll('.active')) el.classList.remove('active');
+  const fresh = last && (limit - last.est_sample_offset) < 0.15 * S.sr;
+  if (fresh) {
+    if (last.classification === 'match') S.chars[last.passage_pos].classList.add('active');
+    const chip = S.chipBySeq.get(last.seq);
+    if (chip) chip.classList.add('active');
+  }
+  $('ticker').textContent = !last ? '' :
+    `${(last.est_sample_offset / S.sr).toFixed(2)} s: ${keyLabel(last)} (${last.code}), ${last.classification}` +
+    `${last.rejection_reason ? `, ${last.rejection_reason}` : ''}`;
+  S.tracePos = pos;
+  return { pos, errors: errors.length, last: last ? last.seq : null, lastMatch: lastMatch ? lastMatch.seq : null };
+}
+
+function tick() {
+  if (!S.play) return;
+  applyTrace(audiblePosition());
+  drawOverview();
+  updateClock();
+  requestAnimationFrame(tick);
+}
+
+// ----------------------------------------------------------------- drawing --
+
+function css(name) { return getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(name).trim(); }
+
+function prepare(canvas) {
+  const ratio = window.devicePixelRatio || 1;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) {
+    canvas.width = Math.round(w * ratio);
+    canvas.height = Math.round(h * ratio);
+  }
+  const g = canvas.getContext('2d');
+  g.setTransform(ratio, 0, 0, ratio, 0, 0);
+  g.clearRect(0, 0, w, h);
+  return { g, w, h };
+}
+
+function peaks(from, to, columns) {
+  const out = new Float32Array(columns * 2);
+  const span = (to - from) / columns;
+  for (let c = 0; c < columns; c += 1) {
+    const a = Math.max(0, Math.floor(from + c * span)), b = Math.min(S.samples.length, Math.ceil(from + (c + 1) * span));
+    let lo = 0, hi = 0;
+    const stride = Math.max(1, Math.floor((b - a) / 400));     // sparse scan keeps the overview fast
+    for (let i = a; i < b; i += stride) { const v = S.samples[i]; if (v < lo) lo = v; if (v > hi) hi = v; }
+    out[c * 2] = lo; out[c * 2 + 1] = hi;
+  }
+  return out;
+}
+
+function drawWave(g, pk, w, top, height, scale) {
+  g.strokeStyle = css('--series-1');
+  g.lineWidth = 1;
+  g.beginPath();
+  const mid = top + height / 2;
+  for (let c = 0; c < w; c += 1) {
+    g.moveTo(c + 0.5, mid - pk[c * 2 + 1] * scale);
+    g.lineTo(c + 0.5, mid - pk[c * 2] * scale + 0.5);
+  }
+  g.stroke();
+}
+
+function drawOverview() {
+  if (!S.samples) return;
+  const canvas = $('overview');
+  const { g, w, h } = prepare(canvas);
+  if (!S.overviewPeaks || S.overviewPeaks.w !== w) {
+    const pk = peaks(0, S.samples.length, w);
+    let m = 1e-6;
+    for (const v of pk) if (Math.abs(v) > m) m = Math.abs(v);
+    S.overviewPeaks = { w, pk, max: m };
+  }
+  const waveTop = 14, waveH = h - waveTop;
+  drawWave(g, S.overviewPeaks.pk, w, waveTop, waveH, (waveH / 2 - 2) / S.overviewPeaks.max);
+  const d = delaySamples();
+  g.fillStyle = css('--series-2');
+  for (const e of S.keydowns) {
+    const x = (e.est_sample_offset + d) / S.samples.length * w;
+    g.fillRect(Math.round(x), 2, 1.5, 9);
+  }
+  const x = audiblePosition() * S.sr / S.samples.length * w;
+  g.fillStyle = css('--text-primary');
+  g.fillRect(Math.round(x), 0, 2, h);
+}
+
+$('overview').addEventListener('click', (e) => {
+  if (!S.samples) return;
+  const rect = e.target.getBoundingClientRect();
+  const seconds = (e.clientX - rect.left) / rect.width * S.samples.length / S.sr;
+  startPlayback(seconds);
+});
+
+function drawZoom() {
+  const canvas = $('zoom');
+  const { g, w, h } = prepare(canvas);
+  const ev = S.selected;
+  g.font = '12px system-ui, sans-serif';
+  if (!ev || !S.samples) return;
+  const sr = S.sr, d = delaySamples();
+  const from = ev.est_sample_offset - Math.round(0.08 * sr);
+  const to = ev.est_sample_offset + Math.round(0.32 * sr);
+  const X = (s) => (s - from) / (to - from) * w;
+  const axisH = 18, top = 16, plotH = h - axisH - top;
+
+  const { start, end } = clipFor(ev);
+  g.fillStyle = css('--wash');
+  g.fillRect(X(start), top, X(end) - X(start), plotH);
+
+  const pk = peaks(from, to, Math.floor(w));
+  let m = 1e-6;
+  for (const v of pk) if (Math.abs(v) > m) m = Math.abs(v);
+  drawWave(g, pk, Math.floor(w), top, plotH, (plotH / 2 - 2) / m);
+
+  const line = (sample, color, label, row, side = 'right') => {
+    const x = Math.round(X(sample));
+    if (x < 0 || x > w) return;
+    g.fillStyle = color;
+    g.fillRect(x, top, 2, plotH);
+    g.fillStyle = css('--text-secondary');
+    // the label sits beside its line, on the side that keeps it clear of the other lines
+    const toLeft = side === 'left' ? x > 130 : x > w - 120;
+    g.textAlign = toLeft ? 'right' : 'left';
+    g.fillText(label, x + (toLeft ? -5 : 6), top + 12 + row * 14);
+  };
+  const up = ev.paired_seq !== null ? S.bySeq.get(ev.paired_seq) : null;
+  if (up && up.est_sample_offset !== null) line(up.est_sample_offset, css('--axis'), 'key up', 2);
+  line(ev.est_sample_offset, css('--series-2'), 'key down (stored)', 0, 'left');
+  if (d !== 0) line(ev.est_sample_offset + d, css('--series-3'), `+ ${delayMs().toFixed(1)} ms`, 0);
+
+  // time axis: milliseconds relative to the stored key-down marker
+  g.fillStyle = css('--axis');
+  g.fillRect(0, h - axisH, w, 1);
+  g.fillStyle = css('--text-secondary');
+  g.textAlign = 'center';
+  for (let ms = -50; ms <= 300; ms += 50) {
+    const x = X(ev.est_sample_offset + ms / 1000 * sr);
+    g.fillRect(Math.round(x), h - axisH, 1, 4);
+    g.fillText(`${ms > 0 ? '+' : ''}${ms} ms`, Math.min(w - 24, Math.max(22, x)), h - 3);
+  }
+}
+
+window.addEventListener('resize', () => { S.overviewPeaks = null; drawOverview(); drawZoom(); });
+</script>
+</body>
+</html>

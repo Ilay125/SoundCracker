@@ -22,6 +22,7 @@ Everything lives in this folder. Nothing outside it is needed or changed.
 | `backend/tests/` | Backend tests. |
 | `tests/e2e/` | Browser end-to-end tests (real backend + Chrome with a fake microphone). |
 | `tools/` | `validate_banks.py`, `verify_sync.py` (marker-to-click alignment), `make_test_audio.py`. |
+| `tools/viewer/viewer.html`, `viewer.cmd` | Offline round viewer: click a letter to hear its key press, or replay a whole round. |
 | `deploy/` | Caddy configuration and Windows startup scripts for the always-on computer. See `deploy/README.md`. |
 | `docs/` | `DATA_SCHEMA.md`, JSON Schemas, `MANUAL_SYNC_CHECK.md`, and `example_export/`. |
 | `config/` | `server.example.toml`. Your real `server.toml` goes here and is git-ignored. |
@@ -250,6 +251,40 @@ computed from stored clock anchors with no latency correction. On the test lapto
 sound starts 27 to 37 ms after its marker, steady within a round (drift of at most about
 3 ms per minute), but different from round to round. Read `docs/MANUAL_SYNC_CHECK.md` before
 using the markers; `tools/verify_sync.py` measures the offset of any stored round.
+
+## Round viewer: listen to the recordings
+
+An offline page for checking recordings by ear and by eye. It needs no server and no internet,
+and nothing leaves the computer. Start it from a Command Prompt in the `TypeRacer` folder:
+
+```bat
+viewer
+```
+
+(or double-click `viewer.cmd`, or open `tools\viewer\viewer.html` in Chrome or Edge.)
+
+1. Press **Choose data folder** and pick a folder with rounds in it: `data\rounds`, an export
+   folder, or one round's folder. The browser asks whether to "upload" the files; that is only
+   its wording for letting the page read them.
+2. If the folder holds several rounds, pick one from the list on the left.
+3. **Click any letter** of the passage to hear the recording around that key press. The panel
+   below shows the waveform there, with the stored key-down marker, the marker shifted by the
+   click delay, the key-up marker, and a shaded band for what was played.
+4. **Play** replays the whole round: the audio runs and the text fills in as it was typed,
+   typos and Backspace included. Click the strip above the text to start from that point.
+   Space pauses and resumes. Slower speeds lower the pitch.
+
+Settings:
+
+- **Click delay.** A key's click starts some tens of milliseconds after its stored marker (see
+  `docs/MANUAL_SYNC_CHECK.md`). By default the viewer measures that delay from the recording
+  itself and shows the number. Choose "None" to hear exactly what the stored markers point at,
+  or "Custom" to try your own value.
+- **Clip.** How much is played before and after the click, 15 ms and 120 ms by default.
+  "Stop before the next key" keeps a clip to one key press when typing was fast.
+
+"Every key press, in order" at the bottom also lists the presses that are not letters of the
+passage: typos, Backspace, Shift, and presses that broke a rule.
 
 ## Tests
 

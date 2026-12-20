@@ -99,7 +99,8 @@ From a phone on mobile data, or any other network:
 | Backend log | `<data_dir>\logs\backend.log` |
 | Upload and deletion history | `<data_dir>\logs\audit.log` |
 | Task wrapper logs | `deploy\windows\service.log`, `deploy\windows\caddy.log` |
-| Restart the backend | `deploy\windows\restart_backend.cmd` from an administrator Command Prompt. It stops the task, ends whatever still listens on port 8000, and starts the task again. |
+| Restart the backend | `restart` in the `TypeRacer` folder. It stops whatever is serving on port 8000 and starts it again: through the scheduled task if you installed it (use an administrator Command Prompt), otherwise in a new window. Needed after updating the code, not after changing an invite code. |
+| Restart Caddy | Only after editing `deploy\Caddyfile`: `caddy reload --config deploy\Caddyfile`. |
 | Back up | Copy the whole `data_dir` while idle. Each round folder is self-contained. `nicknames.json` in it is private: keep it with the backup, not with any dataset you share. |
 | Update the app | Replace the `frontend`, `backend`, `tools` folders, run `setup`, restart the backend task. `config\server.toml` and `data_dir` stay as they are. |
 
